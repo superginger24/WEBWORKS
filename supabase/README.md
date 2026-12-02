@@ -9,22 +9,15 @@ The Get Started form (`contact.html`, `lead-form.js`) inserts each lead into the
 3. Deploy the site.
 4. Set up the confirmation email below.
 
-## Confirmation email (database webhook → Edge Function → Microsoft Graph)
+## Confirmation email (database webhook → Edge Function → Resend)
 
-When a lead is inserted, a Supabase database webhook calls the [`lead-confirmation`](./functions/lead-confirmation) Edge Function. It emails the visitor a confirmation from your Microsoft 365 mailbox and, optionally, emails you the lead details. Each lead's result is stored in `leads.confirmation_status` (`sent`, `skipped`, `failed`). A visitor's address gets at most one confirmation per 24 hours so the form can't be used to spam someone.
+When a lead is inserted, a Supabase database webhook calls the [`lead-confirmation`](./functions/lead-confirmation) Edge Function. It emails the visitor a confirmation through [Resend](https://resend.com) and, optionally, emails you the lead details. Each lead's result is stored in `leads.confirmation_status` (`sent`, `skipped`, `failed`). A visitor's address gets at most one confirmation per 24 hours so the form can't be used to spam someone.
 
-### 1. Microsoft 365 (an admin must do this)
+### 1. Resend
 
-1. Choose the sending mailbox, e.g. `hello@yourdomain.com`. A shared mailbox works and needs no license.
-2. In **Microsoft Entra ID → App registrations**, create an app (single tenant). Note the **Application (client) ID** and **Directory (tenant) ID**, then add a **client secret** under *Certificates & secrets* and copy its value.
-3. Do **not** add the tenant-wide `Mail.Send` permission in Entra; it would let the app send as anyone. Instead, scope it to the one mailbox with Exchange Online [RBAC for Applications](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac). In Exchange Online PowerShell, using the IDs from **Enterprise applications** (not App registrations):
-
-   ```powershell
-   New-ServicePrincipal -AppId <client ID> -ObjectId <enterprise app object ID> -DisplayName "WebWorks mailer"
-   New-ManagementScope -Name "WebWorks mailbox" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'hello@yourdomain.com'"
-   New-ManagementRoleAssignment -App <client ID> -Role "Application Mail.Send" -CustomResourceScope "WebWorks mailbox"
-   Test-ServicePrincipalAuthorization -Identity <client ID> -Resource hello@yourdomain.com
-   ```
+1. In Resend, **add and verify your sending domain** (Domains → Add Domain, then add the DNS records it shows). Until a domain is verified, Resend only delivers to your own account email, using `onboarding@resend.dev` as the sender.
+2. Create an API key (API Keys → Create, "Sending access" is enough) and keep it private.
+3. Pick the sender, e.g. `WebWorks <hello@yourdomain.com>`.
 
 ### 2. Deploy the function (Supabase CLI)
 
@@ -33,8 +26,8 @@ npx supabase login
 npx supabase link --project-ref spoyhxwrpvxpkptzavjv
 npx supabase secrets set \
   WEBHOOK_SECRET=<long random string> \
-  MS_TENANT_ID=<tenant ID> MS_CLIENT_ID=<client ID> MS_CLIENT_SECRET=<client secret value> \
-  MAIL_SENDER=hello@yourdomain.com NOTIFY_EMAIL=<where lead alerts go> SITE_NAME=WebWorks
+  RESEND_API_KEY=<Resend API key> MAIL_FROM="WebWorks <hello@yourdomain.com>" \
+  NOTIFY_EMAIL=<where lead alerts go> SITE_NAME=WebWorks
 npx supabase functions deploy lead-confirmation --no-verify-jwt
 ```
 
