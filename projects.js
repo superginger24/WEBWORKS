@@ -44,20 +44,39 @@ window.PROJECTS = [
     accent: "#f08a5d"
   },
   {
-    name: "Indian Peach: Gallery",
-    url: "https://indian-peach.vercel.app/gallery",
-    image: "images/work/indian-peach-gallery.jpg",
-    description: "A full-bleed food gallery that lets the dishes sell the experience.",
-    tags: ["Photo gallery", "Visual storytelling"],
-    accent: "#f08a5d"
+    name: "Absolute Surface Group & Restoration",
+    url: "https://www.asgres.com/",
+    image: "images/work/asgres.jpg",
+    description: "A bold, trust-first site for a 24/7 Bay Area restoration company, built so emergency visitors can reach a crew in one tap.",
+    tags: ["Home services", "Lead generation", "Emergency response"],
+    accent: "#f59e0b"
+  },
+
+  /* ---- CONCEPTS: examples of what we could build (source in /concepts) ---- */
+
+  {
+    name: "Silverleaf Estate Winery",
+    display: "silverleafwines.com",
+    image: "images/work/concept-winery.jpg",
+    description: "Concept: a rich, atmospheric estate site that sells the tasting-room experience and fills reservations.",
+    tags: ["Concept", "Winery", "Tasting reservations"],
+    accent: "#c9a45c"
   },
   {
-    name: "Indian Peach: About",
-    url: "https://indian-peach.vercel.app/about",
-    image: "images/work/indian-peach-about.jpg",
-    description: "The story behind the food, told with the same care as the menu.",
-    tags: ["Brand story", "Local, organic, sustainable"],
-    accent: "#f08a5d"
+    name: "Pacific Crest Wine Exports",
+    display: "pacificcrestexports.com",
+    image: "images/work/concept-export.jpg",
+    description: "Concept: a credible B2B site that connects West Coast wineries with overseas importers and captures export quote requests.",
+    tags: ["Concept", "Wine export", "B2B lead generation"],
+    accent: "#8e1f3d"
+  },
+  {
+    name: "Fernhill Wine Club",
+    display: "fernhillwine.com",
+    image: "images/work/concept-club.jpg",
+    description: "Concept: a clean direct-to-consumer storefront built to turn tasting-room visitors into recurring club members.",
+    tags: ["Concept", "Direct-to-consumer", "Wine club"],
+    accent: "#c25b6b"
   }
 
 ];

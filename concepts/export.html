@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pacific Crest Wine Exports | Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--navy:#0d2238;--ink:#12283d;--wine:#8e1f3d;--sky:#e8eff6;--line:#d5e0ea;--gold:#c8a15a}
+  body{font-family:Manrope,system-ui,sans-serif;background:#fff;color:var(--ink);min-height:900px;overflow:hidden}
+  .top{background:var(--navy);color:#b9c9da;font-size:14px;padding:11px 0}
+  .top .wrap{display:flex;justify-content:space-between}
+  .top b{color:var(--gold);font-weight:700}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+  header{display:flex;align-items:center;justify-content:space-between;height:92px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:-.3px;color:var(--navy)}
+  .logo i{width:40px;height:40px;border-radius:10px;background:var(--wine);display:grid;place-items:center}
+  .logo small{display:block;font-weight:600;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#6a7f93}
+  nav{display:flex;gap:36px;font-weight:600;font-size:15px}
+  .btn{display:inline-block;font-weight:700;font-size:16px;text-decoration:none;padding:15px 28px;border-radius:8px}
+  .btn.p{background:var(--wine);color:#fff;box-shadow:0 10px 22px rgba(142,31,61,.28)}
+  .btn.g{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+  .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding-top:22px}
+  .tag{display:inline-block;background:var(--sky);color:var(--navy);padding:8px 14px;border-radius:6px;font-size:13px;font-weight:700;letter-spacing:.5px}
+  h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:70px;line-height:1.04;color:var(--navy);margin:22px 0 22px;letter-spacing:-1.5px}
+  h1 i{color:var(--wine)}
+  .lead{font-size:19px;line-height:1.65;color:#51677b;max-width:520px}
+  .cta{display:flex;gap:14px;margin:32px 0 38px}
+  .ticks{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;font-weight:600;font-size:15px}
+  .ticks span:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f5e3e8;color:var(--wine);margin-right:10px;font-size:12px;font-weight:800}
+  .map{position:relative;background:linear-gradient(160deg,#0d2238,#16385a);border-radius:22px;height:590px;overflow:hidden;box-shadow:0 30px 60px rgba(13,34,56,.25)}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .lbl{position:absolute;white-space:nowrap;color:#fff;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+  .lbl small{color:var(--gold);font-weight:700;margin-left:6px}
+  .quote{position:absolute;left:28px;right:28px;bottom:26px;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+  .quote h4{font-size:16px;color:var(--navy);margin-bottom:12px;display:flex;justify-content:space-between}
+  .quote h4 span{font-size:12px;color:var(--wine);background:#f5e3e8;padding:3px 10px;border-radius:999px}
+  .fields{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px}
+  .f{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:#6a7f93}
+  .f b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8aa0b4;font-weight:700;margin-bottom:2px}
+  .f.go{background:var(--wine);border-color:var(--wine);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px;padding:0 20px}
+</style>
+</head>
+<body>
+  <div class="top"><div class="wrap"><span>Export-ready wines from California, Oregon &amp; Washington</span><span><b>Now shipping</b> to 40+ countries</span></div></div>
+  <div class="wrap">
+    <header>
+      <div class="logo"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M7 3h10c0 6-1 9-5 10-4-1-5-4-5-10zM12 13v7M8 21h8"/></svg></i><div>Pacific Crest<small>Wine Exports</small></div></div>
+      <nav><span>Portfolio</span><span>Markets</span><span>How It Works</span><span>For Wineries</span></nav>
+      <a class="btn p" href="#">Request a Price List</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="tag">Trusted by 120+ West Coast wineries</span>
+        <h1>Your wines, on <i>shelves</i> around the world.</h1>
+        <p class="lead">We handle the importers, compliance, paperwork and cold-chain shipping, so wineries can sell abroad and buyers can source great wine with confidence.</p>
+        <div class="cta"><a class="btn p" href="#">Become an Importer</a><a class="btn g" href="#">Export With Us</a></div>
+        <div class="ticks"><span>Export documentation handled</span><span>Temperature-controlled freight</span><span>Importer &amp; distributor matching</span><span>Door-to-port tracking</span></div>
+      </div>
+
+      <div class="map">
+        <svg viewBox="0 0 640 590" fill="none">
+          <g fill="#2a5078" opacity=".75">
+            <g id="d"><circle r="2.6"/></g>
+          </g>
+          <g fill="#2e587f" opacity=".7">
+            <!-- stylised dotted continents -->
+            <path d="M60 150h24v10H60zM44 170h60v10H44zM52 190h54v10H52zM70 210h40v10H70zM96 230h24v10H96zM96 250h20v10H96z"/>
+            <path d="M270 120h60v10h-60zM256 140h90v10h-90zM262 160h92v10h-92zM280 180h70v10h-70zM296 200h50v10h-50zM300 220h36v10h-36zM300 240h30v10h-30z"/>
+            <path d="M370 110h140v10H370zM380 130h190v10H380zM400 150h170v10H400zM430 170h140v10H430zM470 190h90v10h-90zM520 210h40v10h-40z"/>
+            <path d="M510 300h60v10h-60zM500 320h80v10h-80z"/>
+          </g>
+          <g stroke="#c8a15a" stroke-width="2.2" stroke-dasharray="3 6" stroke-linecap="round">
+            <path d="M92 190Q260 60 292 150"/>
+            <path d="M92 190Q330 20 470 140"/>
+            <path d="M92 190Q380 80 530 170"/>
+            <path d="M92 190Q420 230 540 310"/>
+          </g>
+          <g fill="#c8a15a"><circle cx="92" cy="190" r="9"/><circle cx="292" cy="150" r="6"/><circle cx="470" cy="140" r="6"/><circle cx="530" cy="170" r="6"/><circle cx="540" cy="310" r="6"/></g>
+          <circle cx="92" cy="190" r="18" stroke="#c8a15a" stroke-opacity=".4" stroke-width="2"/>
+        </svg>
+        <div class="lbl" style="left:40px;top:222px">West Coast<small>Origin</small></div>
+        <div class="lbl" style="left:262px;top:92px">London<small>5 days</small></div>
+        <div class="lbl" style="left:420px;top:92px">Shanghai<small>18 days</small></div>
+        <div class="lbl" style="left:446px;top:192px">Tokyo<small>14 days</small></div>
+        <div class="lbl" style="left:430px;top:332px">Sydney<small>21 days</small></div>
+        <div class="quote">
+          <h4>Request an export quote<span>Reply within 1 business day</span></h4>
+          <div class="fields">
+            <div class="f"><b>Destination</b>Select country</div>
+            <div class="f"><b>Volume</b>Cases per shipment</div>
+            <div class="f"><b>Wine type</b>Red, white, sparkling</div>
+            <div class="f go">Get Quote →</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
