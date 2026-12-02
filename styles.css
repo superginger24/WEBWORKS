@@ -667,6 +667,117 @@ section h2 {
 .service h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--primary); }
 .service p { color: var(--gray); font-size: 0.95rem; }
 
+/* Marketing-only inquiry */
+.mkt-inquire {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: start;
+  background: linear-gradient(135deg, #eef2ff, #f9fafb);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px;
+  scroll-margin-top: 90px;
+}
+
+.mkt-tag {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.mkt-copy h3 { font-size: 1.7rem; margin-bottom: 14px; }
+.mkt-copy > p { color: var(--gray); margin-bottom: 22px; }
+
+.mkt-points li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.mkt-points li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.mkt-form {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.06);
+}
+
+.mkt-form input[type="text"],
+.mkt-form input[type="email"],
+.mkt-form select,
+.mkt-form textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: #fff;
+  color: var(--dark);
+}
+
+.mkt-form input:focus,
+.mkt-form select:focus,
+.mkt-form textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.mkt-form fieldset { border: none; }
+.mkt-form legend { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+
+.mkt-form fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 18px 8px 0;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.mkt-thanks {
+  background: #ecfdf5;
+  color: #047857;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.mkt-thanks[hidden] { display: none; }
+.mkt-form button[hidden] { display: none; }
+
 /* CTA / Contact */
 .cta {
   background: var(--dark);
@@ -722,6 +833,7 @@ footer .logo span { color: var(--primary); }
   .cmp-head span, .cmp-row > span { grid-column: 1 / -1; }
   .cmp-row .us { margin: 0; padding: 10px; border-radius: 8px; }
   .carousel-track { height: 300px; }
+  .mkt-inquire { grid-template-columns: 1fr; padding: 28px 20px; gap: 28px; }
   .carousel-glow { height: 300px; }
   .slide { transform:
       perspective(1600px)

@@ -157,6 +157,44 @@
         <div class="service"><h3>Social &amp; Content</h3><p>Content creation and management that fits your brand voice.</p></div>
         <div class="service"><h3>Strategy &amp; Reporting</h3><p>Conversion tracking, competitor analysis, and clear monthly insight.</p></div>
       </div>
+
+      <div class="mkt-inquire" id="marketing-inquire">
+        <div class="mkt-copy">
+          <span class="mkt-tag">Marketing only</span>
+          <h3>Just need marketing? Start here.</h3>
+          <p>You don't need a new website to work with us. If you already have a site and want more customers, tell us where you want to grow and we'll put together a marketing plan around it.</p>
+          <ul class="mkt-points">
+            <li>Works with the website you already have</li>
+            <li>Plans tailored to your market and budget</li>
+            <li>Clear monthly reporting, no long-term lock-in</li>
+          </ul>
+        </div>
+
+        <form class="mkt-form" id="mktForm">
+          <input type="hidden" name="inquiry_type" value="marketing-only">
+          <input type="text" name="name" placeholder="Name" autocomplete="name" required>
+          <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+          <input type="text" name="website" placeholder="Your website (if you have one)" autocomplete="url">
+          <fieldset>
+            <legend>What are you interested in?</legend>
+            <label><input type="checkbox" name="services" value="seo"> SEO &amp; Local</label>
+            <label><input type="checkbox" name="services" value="paid-ads"> Paid Ads</label>
+            <label><input type="checkbox" name="services" value="social-content"> Social &amp; Content</label>
+            <label><input type="checkbox" name="services" value="strategy-reporting"> Strategy &amp; Reporting</label>
+          </fieldset>
+          <select name="budget" aria-label="Monthly marketing budget">
+            <option value="">Monthly marketing budget (optional)</option>
+            <option>Under $1,000</option>
+            <option>$1,000 – $2,500</option>
+            <option>$2,500 – $5,000</option>
+            <option>$5,000+</option>
+            <option>Not sure yet</option>
+          </select>
+          <textarea name="message" placeholder="Tell us about your business and what you want marketing to achieve" rows="3"></textarea>
+          <button type="submit" class="btn-primary">Request a Marketing Plan</button>
+          <p class="mkt-thanks" id="mktThanks" role="status" hidden>Thanks! We'll be in touch about your marketing plan soon.</p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -181,6 +219,14 @@
   </footer>
 
   <script src="projects.js"></script>
+  <script>
+    /* Marketing-only inquiry: no backend is connected yet, so just confirm on screen */
+    document.getElementById('mktForm').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.querySelector('button').hidden = true;
+      document.getElementById('mktThanks').hidden = false;
+    });
+  </script>
   <script>
     /* Logo: already home -> smooth scroll to top; elsewhere the link navigates home */
     document.getElementById('homeLink').addEventListener('click', e => {
