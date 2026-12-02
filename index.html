@@ -159,40 +159,23 @@
       </div>
 
       <div class="mkt-inquire" id="marketing-inquire">
-        <div class="mkt-copy">
-          <span class="mkt-tag">Marketing only</span>
-          <h3>Just need marketing? Start here.</h3>
-          <p>You don't need a new website to work with us. If you already have a site and want more customers, tell us where you want to grow and we'll put together a marketing plan around it.</p>
-          <ul class="mkt-points">
-            <li>Works with the website you already have</li>
-            <li>Plans tailored to your market and budget</li>
-            <li>Clear monthly reporting, no long-term lock-in</li>
-          </ul>
-        </div>
+        <h3>Just Need Marketing?</h3>
+        <p class="section-sub">You don't need a new website to work with us. Tell us about your business and goals and we'll come back with a marketing plan. No pressure, no obligation.</p>
 
-        <form class="mkt-form" id="mktForm">
+        <form class="contact-form mkt-form" id="mktForm">
           <input type="hidden" name="inquiry_type" value="marketing-only">
-          <input type="text" name="name" placeholder="Name" autocomplete="name" required>
-          <input type="email" name="email" placeholder="Email" autocomplete="email" required>
-          <input type="text" name="website" placeholder="Your website (if you have one)" autocomplete="url">
-          <fieldset>
-            <legend>What are you interested in?</legend>
-            <label><input type="checkbox" name="services" value="seo"> SEO &amp; Local</label>
+          <input type="text" name="name" placeholder="Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="text" name="website" placeholder="Your website (if you have one)">
+          <div class="mkt-options">
+            <label><input type="checkbox" name="services" value="seo"> SEO &amp; Local Visibility</label>
             <label><input type="checkbox" name="services" value="paid-ads"> Paid Ads</label>
             <label><input type="checkbox" name="services" value="social-content"> Social &amp; Content</label>
             <label><input type="checkbox" name="services" value="strategy-reporting"> Strategy &amp; Reporting</label>
-          </fieldset>
-          <select name="budget" aria-label="Monthly marketing budget">
-            <option value="">Monthly marketing budget (optional)</option>
-            <option>Under $1,000</option>
-            <option>$1,000 – $2,500</option>
-            <option>$2,500 – $5,000</option>
-            <option>$5,000+</option>
-            <option>Not sure yet</option>
-          </select>
-          <textarea name="message" placeholder="Tell us about your business and what you want marketing to achieve" rows="3"></textarea>
+          </div>
+          <textarea name="message" placeholder="Tell us about your business and marketing goals" rows="4"></textarea>
           <button type="submit" class="btn-primary">Request a Marketing Plan</button>
-          <p class="mkt-thanks" id="mktThanks" role="status" hidden>Thanks! We'll be in touch about your marketing plan soon.</p>
+          <p class="mkt-thanks" id="mktThanks" role="status" hidden>Thanks! We'll be in touch soon.</p>
         </form>
       </div>
     </div>
