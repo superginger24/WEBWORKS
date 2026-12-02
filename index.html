@@ -3,118 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>"Jack| Websites & Marketing That Grow Your Business"</title>
+<title>WebWorks | Custom Websites &amp; Marketing That Grow Your Business</title>
+<meta name="description" content="We design and hand-build custom websites around your brand, plus marketing that grows your business.">
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="logo" id="homeLink" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
-      <nav>
-        <ul>
-          <li><a href="why-custom.html">Why Custom</a></li>
-          <li><a href="process.html">Process</a></li>
-          <li><a href="#marketing">Marketing</a></li>
-          <li><a href="contact.html" class="btn-nav">Get Started</a></li>
-        </ul>
-      </nav>
+  <div class="page-top">
+    <header class="navbar">
+      <div class="nav-left">
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="logo" data-home href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
+      </div>
+      <a class="btn-pill" href="contact.html">Get in touch</a>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Custom websites. Never templates.</span>
+        <h1>Your business isn't a template.<br><em>Your website shouldn't be either.</em></h1>
+        <p class="lead">Customers decide in seconds whether to trust you. We design and hand-build a site around your brand, your customers, and your goals, so you stand out and turn visitors into real business.</p>
+        <a href="contact.html" class="btn-primary">Get Your Custom Site <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Custom design</span><span>Hand-built</span><span>Mobile-first</span><span>SEO-ready</span><span>Live in 1&ndash;2 weeks</span><span>Marketing</span>
+        <span>Custom design</span><span>Hand-built</span><span>Mobile-first</span><span>SEO-ready</span><span>Live in 1&ndash;2 weeks</span><span>Marketing</span>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <section class="hero">
-    <div class="container hero-inner">
-      <span class="eyebrow">Custom websites. Never templates.</span>
-      <h1>Your business isn't a template.<br><span class="hl">Your website shouldn't be either.</span></h1>
-      <p>Customers decide in seconds whether to trust you. We design and hand-build a site around your brand, your customers, and your goals, so you stand out and turn visitors into real business.</p>
-      <ul class="hero-points">
-        <li>Designed around <b>your</b> brand</li>
-        <li>Built to turn visitors into customers</li>
-        <li>Live in 1–2 weeks</li>
-      </ul>
-    </div>
-
-    <div class="showcase" id="carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our work">
-      <div class="carousel-glow"></div>
-
-      <div class="carousel-track" id="carTrack"></div>
-
-      <div class="car-info">
-        <div class="car-text" id="carText">
-          <span class="car-count" id="carCount">01 / 05</span>
-          <h3 id="carTitle"></h3>
-          <p id="carDesc"></p>
-          <div class="car-tags" id="carTags"></div>
-          <a class="car-link" id="carLink" href="#" target="_blank" rel="noopener" hidden>Visit live site &#8599;</a>
+  <main>
+    <section class="section section-deep" id="work">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2>Our <em>Work</em></h2>
+          <div class="work-controls">
+            <button class="round-btn" id="workPrev" type="button" aria-label="Previous project">&larr;</button>
+            <button class="round-btn" id="workNext" type="button" aria-label="Next project">&rarr;</button>
+          </div>
         </div>
-        <div class="car-controls">
-          <button class="car-btn prev" aria-label="Previous project">&#8592;</button>
-          <button class="car-btn next" aria-label="Next project">&#8594;</button>
+        <div class="work-track" id="workTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our work"></div>
+        <div class="work-dots" id="workDots"></div>
+      </div>
+    </section>
+
+    <div class="grad-flow">
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-panel reveal" aria-hidden="true">
+          <div class="mini-browser"><i></i><i></i><i></i><div class="mb-hero"></div><div class="mb-row"><b></b><b></b><b></b></div><div class="mb-line"></div></div>
+          <div class="sticker"><small>Hand-built</small><b>Never templates</b></div>
+        </div>
+        <div class="about-copy reveal">
+          <p class="mono-label">[ About Us ]</p>
+          <h2>Websites built around <em>your business.</em></h2>
+          <p>Most small-business sites look like everyone else's. We design every site from scratch around your brand, your customers, and the actions you want visitors to take, so you stand out and win more business.</p>
+          <a class="text-link" href="why-custom.html">Why custom wins <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
+    </section>
 
-      <div class="car-dots" id="carDots"></div>
-    </div>
-
-    <div class="hero-cta">
-      <a href="contact.html" class="btn-primary">Get Your Custom Site</a>
-      <a href="why-custom.html" class="btn-outline">Why Custom Wins</a>
-    </div>
-
-    <ul class="hero-links">
-      <li><a href="process.html">How It Works</a></li>
-      <li><a href="redesign.html">Website Redesigns</a></li>
-      <li><a href="#marketing">Marketing</a></li>
-    </ul>
-  </section>
-
-  <section class="marketing" id="marketing">
-    <div class="container">
-      <h2>Marketing That Grows With You</h2>
-      <p class="section-sub">Want more than a beautiful site? We offer marketing alongside your build, or on its own for existing businesses — tailored to your market, goals, and growth stage.</p>
-
-      <div class="services">
-        <div class="service"><h3>SEO &amp; Local Visibility</h3><p>Get found by the customers already searching for you.</p></div>
-        <div class="service"><h3>Paid Ads</h3><p>Google, Meta, and TikTok campaigns built around your goals.</p></div>
-        <div class="service"><h3>Social &amp; Content</h3><p>Content creation and management that fits your brand voice.</p></div>
-        <div class="service"><h3>Strategy &amp; Reporting</h3><p>Conversion tracking, competitor analysis, and clear monthly insight.</p></div>
+    <section class="section" id="services" style="padding-top:0">
+      <div class="container">
+        <div class="sec-center reveal">
+          <p class="mono-label">[ Services ]</p>
+          <h2>What <em>We Do</em></h2>
+        </div>
+        <div class="stack">
+          <article class="num-card reveal">
+            <h3><span class="n">[001]</span>Custom Websites</h3>
+            <p>Designed from scratch around your brand and built to turn visitors into customers. Most sites are live within one to two weeks, with your feedback built into every step.</p>
+            <a class="text-link" href="process.html">See how it works <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="num-card reveal">
+            <h3><span class="n">[002]</span>Website Redesigns</h3>
+            <p>Already online? We bring your existing brand into a modern, high-converting site, and it's a great moment to layer in marketing from the start.</p>
+            <a class="text-link" href="redesign.html">Explore redesigns <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="num-card reveal">
+            <h3><span class="n">[003]</span>Marketing</h3>
+            <p>SEO, paid ads, social content, and clear reporting, alongside your build or on its own for existing businesses.</p>
+            <a class="text-link" href="#marketing">See marketing options <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="mkt-inquire" id="marketing-inquire">
-        <h3>Just Need Marketing?</h3>
-        <p class="section-sub">You don't need a new website to work with us. Tell us about your business and goals and we'll come back with a marketing plan. No pressure, no obligation.</p>
-        <div class="mkt-start"><button type="button" class="btn-primary" id="mktToggle" aria-expanded="false" aria-controls="mktForm">Request a Marketing Plan</button></div>
+    <section class="section" id="marketing" style="padding-top:0">
+      <div class="container">
+        <div class="sec-center reveal">
+          <p class="mono-label">[ Marketing ]</p>
+          <h2>Marketing that <em>grows with you</em></h2>
+          <p class="lead">Want more than a beautiful site? We offer marketing alongside your build, or on its own for existing businesses, tailored to your market, goals, and growth stage.</p>
+        </div>
 
-        <form class="contact-form mkt-form" id="mktForm" hidden>
-          <input type="hidden" name="inquiry_type" value="marketing-only">
-          <input type="text" name="name" placeholder="Name" required>
-          <input type="email" name="email" placeholder="Email" required>
-          <input type="text" name="website" placeholder="Your website (if you have one)">
-          <fieldset class="mkt-options">
-            <legend>What do you need? <span>Pick any that apply</span></legend>
-            <div class="mkt-chips">
-              <label class="chip"><input type="checkbox" name="services" value="seo"><span>SEO &amp; Local Visibility</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="paid-ads"><span>Paid Ads</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="social-content"><span>Social &amp; Content</span></label>
-              <label class="chip"><input type="checkbox" name="services" value="strategy-reporting"><span>Strategy &amp; Reporting</span></label>
-            </div>
-          </fieldset>
-          <textarea name="message" placeholder="Tell us about your business and marketing goals" rows="4"></textarea>
-          <button type="submit" class="btn-primary">Send Request</button>
-          <p class="mkt-thanks" id="mktThanks" role="status" hidden>Thanks! We'll be in touch soon.</p>
-        </form>
+        <div class="grid-2">
+          <article class="num-card reveal"><h3><span class="n">[01]</span>SEO &amp; Local Visibility</h3><p>Get found by the customers already searching for you.</p></article>
+          <article class="num-card reveal"><h3><span class="n">[02]</span>Paid Ads</h3><p>Google, Meta, and TikTok campaigns built around your goals.</p></article>
+          <article class="num-card reveal"><h3><span class="n">[03]</span>Social &amp; Content</h3><p>Content creation and management that fits your brand voice.</p></article>
+          <article class="num-card reveal"><h3><span class="n">[04]</span>Strategy &amp; Reporting</h3><p>Conversion tracking, competitor analysis, and clear monthly insight.</p></article>
+        </div>
+
+        <div class="mkt-inquire reveal" id="marketing-inquire">
+          <h3>Just need <em>marketing?</em></h3>
+          <p>You don't need a new website to work with us. Tell us about your business and goals and we'll come back with a marketing plan. No pressure, no obligation.</p>
+          <div class="mkt-start"><button type="button" class="btn-primary" id="mktToggle" aria-expanded="false" aria-controls="mktForm">Request a Marketing Plan</button></div>
+
+          <form class="contact-form mkt-form" id="mktForm" hidden>
+            <input type="hidden" name="inquiry_type" value="marketing-only">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="text" name="website" placeholder="Your website (if you have one)">
+            <fieldset class="mkt-options">
+              <legend>What do you need? <span>Pick any that apply</span></legend>
+              <div class="mkt-chips">
+                <label class="chip"><input type="checkbox" name="services" value="seo"><span>SEO &amp; Local Visibility</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="paid-ads"><span>Paid Ads</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="social-content"><span>Social &amp; Content</span></label>
+                <label class="chip"><input type="checkbox" name="services" value="strategy-reporting"><span>Strategy &amp; Reporting</span></label>
+              </div>
+            </fieldset>
+            <textarea name="message" placeholder="Tell us about your business and marketing goals" rows="4"></textarea>
+            <button type="submit" class="btn-primary">Send Request</button>
+            <p class="mkt-thanks" id="mktThanks" role="status" hidden>Thanks! We'll be in touch soon.</p>
+          </form>
+        </div>
       </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="sec-center reveal">
+          <p class="mono-label">[ Why WebWorks ]</p>
+          <h2>Built to <em>perform.</em></h2>
+        </div>
+        <div class="grid-3">
+          <div class="stat-card reveal"><b>1&ndash;2</b><span>Weeks to launch</span></div>
+          <div class="stat-card reveal"><b>0</b><span>Templates used</span></div>
+          <div class="stat-card reveal"><b>100%</b><span>Built around your brand</span></div>
+        </div>
+      </div>
+    </section>
     </div>
-  </section>
+
+    <section class="cta-band">
+      <div class="container reveal">
+        <h2>Ready for a site that's <em>actually yours?</em></h2>
+        <p>Tell us about your business and we'll come back with a custom plan and design direction.</p>
+        <a href="contact.html" class="btn-primary">Get Started <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div class="logo">Web<span>Works</span></div>
-      <p>&copy; 2026 WebWorks. All rights reserved.</p>
-    </div>
+    <div class="container">&copy; 2026 WebWorks. All rights reserved.</div>
   </footer>
 
+  <dialog id="site-menu" class="menu" aria-label="Menu">
+    <div class="menu-top">
+      <a class="logo" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
+      <button class="menu-close" type="button" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work"><span>[001]</span>Our Work</a></li>
+        <li><a href="why-custom.html"><span>[002]</span>Why Custom</a></li>
+        <li><a href="process.html"><span>[003]</span>Process</a></li>
+        <li><a href="redesign.html"><span>[004]</span>Redesigns</a></li>
+        <li><a href="#marketing"><span>[005]</span>Marketing</a></li>
+        <li><a href="contact.html"><span>[006]</span>Get Started</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
   <script src="projects.js"></script>
+  <script src="site.js"></script>
   <script>
     /* Marketing-only inquiry: the form opens on demand. No backend is connected yet, so submit just confirms on screen */
     const mktForm = document.getElementById('mktForm');
@@ -133,157 +202,61 @@
     });
   </script>
   <script>
-    /* Logo: already home -> smooth scroll to top; elsewhere the link navigates home */
-    document.getElementById('homeLink').addEventListener('click', e => {
-      e.preventDefault();
-      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
-
-    /* Highlight "Marketing" in the nav while that section is on screen */
-    const mktLink = document.querySelector('nav a[href="#marketing"]');
-    if (mktLink && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => {
-        if (en.isIntersecting) mktLink.setAttribute('aria-current', 'page');
-        else mktLink.removeAttribute('aria-current');
-      }, { rootMargin: '-35% 0px -45% 0px' }).observe(document.getElementById('marketing'));
-    }
-  </script>
-  <script>
+    /* Work carousel: one scroll-snap card per entry in projects.js, plus a closing "your project" card */
     (function () {
-      const root   = document.getElementById('carousel');
-      const hero   = root.closest('.hero');
-      const track  = root.querySelector('.carousel-track');
+      const track = document.getElementById('workTrack');
+      const dotsEl = document.getElementById('workDots');
       const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
         c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      const host = u => { try { return new URL(u).host.replace(/^www\./, ''); } catch (e) { return ''; } };
+      const pad = n => String(n).padStart(2, '0');
+      const projects = window.PROJECTS || [];
 
-      /* Build one slide per entry in projects.js */
-      (window.PROJECTS || []).forEach((p, idx) => {
-        const a = document.createElement('article');
-        a.className = 'slide';
-        a.dataset.title  = p.name || 'Untitled project';
-        a.dataset.accent = p.accent || '#4f46e5';
-        a.dataset.tags   = (p.tags || []).join('|');
-        a.dataset.desc   = p.description || '';
-        a.dataset.url    = p.url || '';
-
-        const shot = p.image ||
-          (p.url ? 'https://image.thum.io/get/width/1280/crop/800/noanimate/' + p.url : '');
-        let screen;
-        if (shot) {
-          screen = '<div class="screen shot"><img src="' + esc(shot) + '" alt="' + esc(p.name) +
-                   ' website preview" decoding="async" draggable="false"' +
-                   (idx === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + '></div>';
-        } else {
-          screen = '<div class="screen s-empty"><b>' + esc(p.name) +
-                   '</b><small>Add a url or image in projects.js</small></div>';
-        }
-
-        a.innerHTML =
-          '<div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>' +
-          esc(p.display || host(p.url) || 'yourclient.com') + '</span></div>' + screen + '</div>';
-        track.appendChild(a);
+      projects.forEach((p, i) => {
+        const shot = p.image || (p.url ? 'https://image.thum.io/get/width/1280/crop/800/noanimate/' + p.url : '');
+        const card = document.createElement(p.url ? 'a' : 'article');
+        card.className = 'work-card';
+        if (p.url) { card.href = p.url; card.target = '_blank'; card.rel = 'noopener'; card.setAttribute('aria-label', p.name + ' (opens live site)'); }
+        card.innerHTML =
+          (shot ? '<div class="work-media"><img src="' + esc(shot) + '" alt="' + esc(p.name) + ' website preview" draggable="false"' + (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></div>' : '') +
+          '<div class="work-info"><span class="work-label">Project ' + pad(i + 1) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.description) + '</p>' +
+          ((p.tags || []).length ? '<div class="work-tags">' + p.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' : '') + '</div>';
+        track.appendChild(card);
       });
 
-      const slides = Array.from(root.querySelectorAll('.slide'));
-      if (!slides.length) { root.hidden = true; return; }
-      const dotsEl = document.getElementById('carDots');
-      const text   = document.getElementById('carText');
-      const title  = document.getElementById('carTitle');
-      const desc   = document.getElementById('carDesc');
-      const tags   = document.getElementById('carTags');
-      const count  = document.getElementById('carCount');
-      const link   = document.getElementById('carLink');
+      const more = document.createElement('a');
+      more.className = 'work-card more';
+      more.href = 'contact.html';
+      more.innerHTML = '<div class="work-info"><p class="mono-label" style="margin-bottom:16px">[ Your project ]</p><h3>You could be <em>next.</em></h3><p style="margin:0 auto 28px">Tell us about your business and we\'ll design something unmistakably yours.</p><span class="btn-primary">Get Started <span aria-hidden="true">&rarr;</span></span></div>';
+      track.appendChild(more);
+
+      const cards = Array.from(track.children);
+      const dots = cards.map((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Show slide ' + (i + 1));
+        b.addEventListener('click', () => scrollTo(i));
+        dotsEl.appendChild(b);
+        return b;
+      });
+
+      const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+      const step = () => cards[0].getBoundingClientRect().width + gap();
+      const current = () => Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step())));
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const pad    = n => String(n).padStart(2, '0');
-
-      let current = 0, hovering = false, focused = false, visible = true;
-      let startX = null, dragged = false;
-
-      /* progress-bar dots (they also drive autoplay via animationend) */
-      slides.forEach((s, i) => {
-        const d = document.createElement('button');
-        d.setAttribute('aria-label', 'Show ' + s.dataset.title);
-        d.innerHTML = '<i></i>';
-        d.addEventListener('click', () => go(i));
-        dotsEl.appendChild(d);
-      });
-      const dots = Array.from(dotsEl.children);
-      if (reduce || slides.length < 2) root.classList.add('no-auto');
-      if (slides.length < 2) root.classList.add('single');
-
-      dots.forEach((d, i) =>
-        d.querySelector('i').addEventListener('animationend', () => { if (i === current) go(current + 1); })
-      );
-
-      function go(n) {
-        current = (n + slides.length) % slides.length;
-
-        slides.forEach((s, i) => {
-          let off = i - current;
-          const half = slides.length / 2;
-          if (off > half)  off -= slides.length;
-          if (off < -half) off += slides.length;
-          s.style.setProperty('--off', off);
-          s.style.setProperty('--abs', Math.abs(off));
-          s.classList.toggle('active', off === 0);
-          s.classList.toggle('far', Math.abs(off) > 2);
-          s.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
-        });
-
-        dots.forEach((d, i) => d.classList.toggle('on', i === current));
-
-        const s = slides[current];
-        hero.style.setProperty('--accent', s.dataset.accent);
-        title.textContent = s.dataset.title;
-        desc.textContent = s.dataset.desc;
-        count.textContent = pad(current + 1) + ' / ' + pad(slides.length);
-        tags.innerHTML = s.dataset.tags
-          ? s.dataset.tags.split('|').map(t => '<span>' + esc(t) + '</span>').join('')
-          : '';
-        if (s.dataset.url) { link.href = s.dataset.url; link.hidden = false; }
-        else { link.hidden = true; }
-        text.classList.remove('in'); void text.offsetWidth; text.classList.add('in');
+      function scrollTo(i) {
+        const n = (i + cards.length) % cards.length;
+        track.scrollTo({ left: n * step(), behavior: reduce ? 'auto' : 'smooth' });
       }
-
-      function syncPause() {
-        root.classList.toggle('paused', hovering || focused || !visible);
-      }
-
-      /* buttons + keyboard */
-      root.querySelector('.prev').addEventListener('click', () => go(current - 1));
-      root.querySelector('.next').addEventListener('click', () => go(current + 1));
-      root.addEventListener('keydown', e => {
-        if (e.key === 'ArrowLeft')  { e.preventDefault(); go(current - 1); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+      function sync() { const c = current(); dots.forEach((d, i) => d.classList.toggle('on', i === c)); }
+      track.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      document.getElementById('workPrev').addEventListener('click', () => scrollTo(current() - 1));
+      document.getElementById('workNext').addEventListener('click', () => scrollTo(current() + 1));
+      track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); scrollTo(current() - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); scrollTo(current() + 1); }
       });
-
-      /* pause on hover / focus / when scrolled out of view */
-      root.addEventListener('mouseenter', () => { hovering = true;  syncPause(); });
-      root.addEventListener('mouseleave', () => { hovering = false; syncPause(); });
-      root.addEventListener('focusin',    () => { focused = true;   syncPause(); });
-      root.addEventListener('focusout',   () => { focused = false;  syncPause(); });
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([e]) => { visible = e.isIntersecting; syncPause(); }, { threshold: 0.25 }).observe(root);
-      }
-
-      /* drag / swipe */
-      track.addEventListener('pointerdown', e => { startX = e.clientX; dragged = false; });
-      window.addEventListener('pointerup', e => {
-        if (startX === null) return;
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 50) { dragged = true; go(current + (dx < 0 ? 1 : -1)); }
-        startX = null;
-      });
-      slides.forEach((s, i) => s.addEventListener('click', () => {
-        if (dragged) return;
-        if (i !== current) go(i);
-        else if (s.dataset.url) window.open(s.dataset.url, '_blank', 'noopener');
-      }));
-      slides.forEach(s => { if (s.dataset.url) s.classList.add('has-link'); });
-
-      go(0);
+      sync();
     })();
   </script>
 

@@ -5,64 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How It Works | WebWorks</title>
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="logo" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
-      <nav>
-        <ul>
-          <li><a href="why-custom.html">Why Custom</a></li>
-          <li><a href="process.html" aria-current="page">Process</a></li>
-          <li><a href="index.html#marketing">Marketing</a></li>
-          <li><a href="contact.html" class="btn-nav">Get Started</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <div class="page-top">
+    <header class="navbar">
+      <div class="nav-left">
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="logo" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
+      </div>
+      <a class="btn-pill" href="contact.html">Get in touch</a>
+    </header>
 
-  <main>
-    <section class="process" id="process">
+    <section class="page-hero">
       <div class="container">
-        <a class="back-link" href="index.html">&larr; Back to home</a>
-        <h2>How It Works</h2>
-        <p class="section-sub">Every project starts the same simple way — tailored entirely around your needs.</p>
+        <span class="eyebrow">Process</span>
+        <h1>How it <em>works</em></h1>
+        <p class="lead">Every project starts the same simple way, tailored entirely around your needs.</p>
+      </div>
+    </section>
+  </div>
 
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <h3>Tell Us About Your Business</h3>
+  <main class="grad-flow">
+    <section class="section">
+      <div class="container">
+        <div class="stack">
+          <article class="num-card reveal">
+            <h3><span class="n">[001]</span>Tell Us About Your Business</h3>
             <p>A short, tailored questionnaire helps us understand your goals and what your site needs to accomplish.</p>
-          </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <h3>We Build a Custom Proposal</h3>
+          </article>
+          <article class="num-card reveal">
+            <h3><span class="n">[002]</span>We Build a Custom Proposal</h3>
             <p>Based on your answers, we put together a plan with a clear scope, timeline, and a quick look at layout ideas using your own images and logo.</p>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <h3>We Build Your Site</h3>
+          </article>
+          <article class="num-card reveal">
+            <h3><span class="n">[003]</span>We Build Your Site</h3>
             <p>Most sites are built within one to two weeks, start to finish, with your feedback built into every step.</p>
-          </div>
-          <div class="step">
-            <div class="step-num">4</div>
-            <h3>Ongoing Support</h3>
+          </article>
+          <article class="num-card reveal">
+            <h3><span class="n">[004]</span>Ongoing Support</h3>
             <p>Hosting, maintenance, bug fixes, and updates are handled for you, so your site stays fast, secure, and current.</p>
-          </div>
+          </article>
         </div>
 
-        <div class="cmp-cta"><a href="contact.html" class="btn-primary">Start your project</a></div>
+        <div class="cmp-cta"><a href="contact.html" class="btn-primary">Start your project <span aria-hidden="true">&rarr;</span></a></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div class="logo">Web<span>Works</span></div>
-      <p>&copy; 2026 WebWorks. All rights reserved.</p>
-    </div>
+    <div class="container">&copy; 2026 WebWorks. All rights reserved.</div>
   </footer>
 
+  <dialog id="site-menu" class="menu" aria-label="Menu">
+    <div class="menu-top">
+      <a class="logo" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
+      <button class="menu-close" type="button" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#work"><span>[001]</span>Our Work</a></li>
+        <li><a href="why-custom.html"><span>[002]</span>Why Custom</a></li>
+        <li><a href="process.html" aria-current="page"><span>[003]</span>Process</a></li>
+        <li><a href="redesign.html"><span>[004]</span>Redesigns</a></li>
+        <li><a href="index.html#marketing"><span>[005]</span>Marketing</a></li>
+        <li><a href="contact.html"><span>[006]</span>Get Started</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <script src="site.js"></script>
 </body>
 </html>

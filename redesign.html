@@ -5,42 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Website Redesign | WebWorks</title>
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="logo" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
-      <nav>
-        <ul>
-          <li><a href="why-custom.html">Why Custom</a></li>
-          <li><a href="process.html">Process</a></li>
-          <li><a href="index.html#marketing">Marketing</a></li>
-          <li><a href="contact.html" class="btn-nav">Get Started</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <div class="page-top">
+    <header class="navbar">
+      <div class="nav-left">
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="logo" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
+      </div>
+      <a class="btn-pill" href="contact.html">Get in touch</a>
+    </header>
 
-  <main>
-    <section class="redesign">
-      <div class="container redesign-inner">
-        <a class="back-link" href="index.html">&larr; Back to home</a>
-        <div class="redesign-text">
-          <h2>Already Have a Website?</h2>
-          <p>We also offer full website redesigns for businesses that already have an online presence. This allows current companies to bring their existing brand into a modern, high-converting site — and it's a great opportunity to layer in marketing management from the start.</p>
-          <div class="cmp-cta"><a href="contact.html" class="btn-primary">Talk to us about a redesign</a></div>
-        </div>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Redesigns</span>
+        <h1>Already have <em>a website?</em></h1>
+        <p class="lead">We also offer full website redesigns for businesses that already have an online presence. Bring your existing brand into a modern, high-converting site, and layer in marketing management from the start.</p>
+        <div class="cmp-cta" style="margin-top:40px"><a href="contact.html" class="btn-primary">Talk to us about a redesign <span aria-hidden="true">&rarr;</span></a></div>
       </div>
     </section>
-  </main>
+  </div>
 
   <footer>
-    <div class="container footer-inner">
-      <div class="logo">Web<span>Works</span></div>
-      <p>&copy; 2026 WebWorks. All rights reserved.</p>
-    </div>
+    <div class="container">&copy; 2026 WebWorks. All rights reserved.</div>
   </footer>
 
+  <dialog id="site-menu" class="menu" aria-label="Menu">
+    <div class="menu-top">
+      <a class="logo" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
+      <button class="menu-close" type="button" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
+    </div>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#work"><span>[001]</span>Our Work</a></li>
+        <li><a href="why-custom.html"><span>[002]</span>Why Custom</a></li>
+        <li><a href="process.html"><span>[003]</span>Process</a></li>
+        <li><a href="redesign.html" aria-current="page"><span>[004]</span>Redesigns</a></li>
+        <li><a href="index.html#marketing"><span>[005]</span>Marketing</a></li>
+        <li><a href="contact.html"><span>[006]</span>Get Started</a></li>
+      </ul>
+    </nav>
+  </dialog>
+
+  <script src="site.js"></script>
 </body>
 </html>
