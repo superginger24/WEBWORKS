@@ -5,4 +5,12 @@
 3. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in the local `.env` and in Vercel's environment variables. Use only a publishable or legacy anon key, never a secret or service-role key: the public key is embedded in the browser bundle.
 4. Run `npm run dev` locally. Restart it after editing `src/client.js` or `.env` to rebuild the client bundle. Deploy a new build to Vercel after setting its variables. The build outputs the static site to `dist`.
 
-Clients create their account on the site, then confirm their email before signing in. With PKCE, open the confirmation link in the browser used to sign up. Supabase's email service has delivery and rate limits; configure custom SMTP as needed for production.
+Clients create their account on the site, then confirm their email before signing in. They can resend the confirmation email from the verification screen or sign-in page. With PKCE, open the most recent confirmation link in the same browser used to request it.
+
+## Verification email sender
+
+Supabase's default email service is restricted and is not intended for production delivery. To use a Microsoft 365 work mailbox, configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) in the Supabase Authentication settings, not in the website or its environment variables. Supabase documents SMTP username/password credentials; it does not document OAuth for this setting.
+
+Direct Microsoft 365 SMTP is possible only if the organization's policies permit password-based SMTP AUTH for that mailbox. Ask the Microsoft 365 administrator before changing any security settings. Microsoft's [SMTP submission instructions](https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365) list `smtp.office365.com` and port `587`, with TLS and an authorized sender address. Enter credentials securely in the Supabase dashboard, never in the browser code, repository, or chat. Microsoft recommends OAuth and plans to disable basic authentication by default at the end of 2026; see its [updated timeline](https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835). If password-based SMTP is unavailable or disallowed, use an administrator-approved SMTP service with an appropriately verified sender domain instead; do not assume it can send as the Microsoft 365 mailbox.
+
+After configuration, use a real test account to verify email delivery, confirmation in the requesting browser, and sign-in. These steps require access to both Supabase and the email provider and are not completed by deploying the site.

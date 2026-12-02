@@ -5,6 +5,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 });
 const loginForm = document.getElementById('login-form');
 const signupForm = document.getElementById('signup-form');
+const verificationForm = document.getElementById('verification-form');
 const profileForm = document.getElementById('profile-form');
 const status = document.getElementById('client-status');
 const intro = document.getElementById('client-intro');
@@ -23,6 +24,7 @@ async function showSession(session) {
   currentUser = null;
   loginForm.hidden = true;
   signupForm.hidden = true;
+  verificationForm.hidden = true;
   profileForm.hidden = true;
   profileForm.reset();
   message('');
@@ -84,12 +86,53 @@ document.getElementById('show-signup').addEventListener('click', () => {
   signupForm.elements.full_name.focus();
 });
 
-document.getElementById('show-login').addEventListener('click', () => {
+function showLogin() {
   signupForm.hidden = true;
+  verificationForm.hidden = true;
   loginForm.hidden = false;
   intro.textContent = 'Sign in to your account or create one to get started.';
   message('');
   loginForm.elements.email.focus();
+}
+
+document.getElementById('show-login').addEventListener('click', showLogin);
+document.getElementById('verification-login').addEventListener('click', () => {
+  loginForm.elements.email.value = verificationForm.elements.email.value.trim();
+  showLogin();
+});
+
+function showVerification(email) {
+  loginForm.hidden = true;
+  signupForm.hidden = true;
+  verificationForm.hidden = false;
+  verificationForm.elements.email.value = email;
+  intro.textContent = 'Check your email to confirm your account before signing in.';
+  message('');
+  verificationForm.elements.email.focus();
+}
+
+document.getElementById('show-verification').addEventListener('click', () => {
+  showVerification(loginForm.elements.email.value.trim());
+});
+
+verificationForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = verificationForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+  message('Sending confirmation email...');
+  try {
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: verificationForm.elements.email.value.trim(),
+      options: { emailRedirectTo: new URL('client.html', window.location.href).href }
+    });
+    if (error) throw error;
+    message('If the account needs confirmation, check your email for a link.');
+  } catch (error) {
+    message('Could not send confirmation email: ' + error.message, true);
+  } finally {
+    button.disabled = false;
+  }
 });
 
 signupForm.addEventListener('submit', async event => {
@@ -129,10 +172,7 @@ signupForm.addEventListener('submit', async event => {
       throw new Error('Email confirmation is not enabled. Contact the site administrator.');
     }
     signupForm.reset();
-    signupForm.hidden = true;
-    loginForm.hidden = false;
-    loginForm.elements.email.value = email;
-    intro.textContent = 'Sign in to your account or create one to get started.';
+    showVerification(email);
     message('If the account can be created, check your email to confirm it before signing in.');
   } catch (error) {
     message('Could not create your account: ' + error.message, true);

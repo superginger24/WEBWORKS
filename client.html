@@ -40,6 +40,7 @@
             <input id="login-password" name="password" type="password" autocomplete="current-password" required>
             <button type="submit" class="btn-primary">Sign In</button>
             <button type="button" class="client-signout" id="show-signup">Create an account</button>
+            <button type="button" class="client-signout" id="show-verification">Resend verification email</button>
           </form>
 
           <form id="signup-form" class="contact-form" hidden>
@@ -59,6 +60,14 @@
             <input id="signup-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required>
             <button type="submit" class="btn-primary">Create Account</button>
             <button type="button" class="client-signout" id="show-login">Already have an account? Sign in</button>
+          </form>
+
+          <form id="verification-form" class="contact-form" hidden>
+            <label for="verification-email">Email</label>
+            <input id="verification-email" name="email" type="email" autocomplete="email" required>
+            <p>Open the latest confirmation link in the same browser you used to request it. Check your spam folder if you don't see the email.</p>
+            <button type="submit" class="btn-primary">Resend Confirmation Email</button>
+            <button type="button" class="client-signout" id="verification-login">Back to sign in</button>
           </form>
 
           <form id="profile-form" class="contact-form" hidden>
