@@ -13,10 +13,10 @@
       <a class="logo" id="homeLink" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
       <nav>
         <ul>
-          <li><a href="#why">Why Custom</a></li>
-          <li><a href="#process">Process</a></li>
+          <li><a href="why-custom.html">Why Custom</a></li>
+          <li><a href="process.html">Process</a></li>
           <li><a href="#marketing">Marketing</a></li>
-          <li><a href="#contact" class="btn-nav">Get Started</a></li>
+          <li><a href="contact.html" class="btn-nav">Get Started</a></li>
         </ul>
       </nav>
     </div>
@@ -57,93 +57,15 @@
     </div>
 
     <div class="hero-cta">
-      <a href="#contact" class="btn-primary">Get Your Custom Site</a>
-      <a href="#why" class="btn-outline">Why Custom Wins</a>
+      <a href="contact.html" class="btn-primary">Get Your Custom Site</a>
+      <a href="why-custom.html" class="btn-outline">Why Custom Wins</a>
     </div>
-  </section>
 
-  <section class="missing" id="why">
-    <div class="container">
-      <h2>What a basic template is costing you</h2>
-      <p class="section-sub">Most small-business sites look like everyone else's. Here's what that quietly does to your business.</p>
-
-      <div class="miss-grid">
-        <div class="miss">
-          <div class="miss-ico">01</div>
-          <h3>You look like everyone else</h3>
-          <p>The same theme, the same layout, the same stock feel. Visitors can't tell why you're better than the competitor down the street.</p>
-        </div>
-        <div class="miss">
-          <div class="miss-ico">02</div>
-          <h3>Trust is lost in seconds</h3>
-          <p>People judge your business by your site before they read a word. A generic or dated look makes you seem generic or dated.</p>
-        </div>
-        <div class="miss">
-          <div class="miss-ico">03</div>
-          <h3>Visitors don't become customers</h3>
-          <p>Templates aren't built around how your customers decide. A custom site guides them straight to calling, booking, or buying.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="compare">
-    <div class="container">
-      <h2>Template vs. built for you</h2>
-      <p class="section-sub">Same goal, very different result.</p>
-
-      <div class="cmp">
-        <div class="cmp-head"><span></span><b>Basic template</b><b class="us">WebWorks custom</b></div>
-
-        <div class="cmp-row"><span>Design</span><div>Pick a theme and swap the colors</div><div class="us">Designed from scratch around your brand</div></div>
-        <div class="cmp-row"><span>Personality</span><div>Looks like thousands of other sites</div><div class="us">Unmistakably yours</div></div>
-        <div class="cmp-row"><span>Customers</span><div>One layout for everyone</div><div class="us">Structured around how your customers decide</div></div>
-        <div class="cmp-row"><span>Speed</span><div>Heavy code and plugins you don't need</div><div class="us">Lean, fast, mobile-first build</div></div>
-        <div class="cmp-row"><span>Growth</span><div>Hard to change without breaking it</div><div class="us">Ready for SEO, ads, and new features</div></div>
-        <div class="cmp-row"><span>Support</span><div>You're on your own</div><div class="us">A real team that maintains and improves it</div></div>
-      </div>
-
-      <div class="cmp-cta"><a href="#contact" class="btn-primary">See what yours could look like</a></div>
-    </div>
-  </section>
-
-  <section class="process" id="process">
-    <div class="container">
-      <h2>How It Works</h2>
-      <p class="section-sub">Every project starts the same simple way — tailored entirely around your needs.</p>
-
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Tell Us About Your Business</h3>
-          <p>A short, tailored questionnaire helps us understand your goals and what your site needs to accomplish.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>We Build a Custom Proposal</h3>
-          <p>Based on your answers, we put together a plan with a clear scope, timeline, and a quick look at layout ideas using your own images and logo.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>We Build Your Site</h3>
-          <p>Most sites are built within one to two weeks, start to finish, with your feedback built into every step.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <h3>Ongoing Support</h3>
-          <p>Hosting, maintenance, bug fixes, and updates are handled for you, so your site stays fast, secure, and current.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="redesign">
-    <div class="container redesign-inner">
-      <div class="redesign-text">
-        <h2>Already Have a Website?</h2>
-        <p>We also offer full website redesigns for businesses that already have an online presence. This allows current companies to bring their existing brand into a modern, high-converting site — and it's a great opportunity to layer in marketing management from the start.</p>
-      </div>
-    </div>
+    <ul class="hero-links">
+      <li><a href="process.html">How It Works</a></li>
+      <li><a href="redesign.html">Website Redesigns</a></li>
+      <li><a href="#marketing">Marketing</a></li>
+    </ul>
   </section>
 
   <section class="marketing" id="marketing">
@@ -161,8 +83,9 @@
       <div class="mkt-inquire" id="marketing-inquire">
         <h3>Just Need Marketing?</h3>
         <p class="section-sub">You don't need a new website to work with us. Tell us about your business and goals and we'll come back with a marketing plan. No pressure, no obligation.</p>
+        <div class="mkt-start"><button type="button" class="btn-primary" id="mktToggle" aria-expanded="false" aria-controls="mktForm">Request a Marketing Plan</button></div>
 
-        <form class="contact-form mkt-form" id="mktForm">
+        <form class="contact-form mkt-form" id="mktForm" hidden>
           <input type="hidden" name="inquiry_type" value="marketing-only">
           <input type="text" name="name" placeholder="Name" required>
           <input type="email" name="email" placeholder="Email" required>
@@ -174,23 +97,10 @@
             <label><input type="checkbox" name="services" value="strategy-reporting"> Strategy &amp; Reporting</label>
           </div>
           <textarea name="message" placeholder="Tell us about your business and marketing goals" rows="4"></textarea>
-          <button type="submit" class="btn-primary">Request a Marketing Plan</button>
+          <button type="submit" class="btn-primary">Send Request</button>
           <p class="mkt-thanks" id="mktThanks" role="status" hidden>Thanks! We'll be in touch soon.</p>
         </form>
       </div>
-    </div>
-  </section>
-
-  <section class="cta" id="contact">
-    <div class="container cta-inner">
-      <h2>Ready for a site that's actually yours?</h2>
-      <p>Tell us about your business and we'll come back with a custom plan and design direction. No pressure, no obligation.</p>
-      <form class="contact-form">
-        <input type="text" placeholder="Name" required>
-        <input type="email" placeholder="Email" required>
-        <textarea placeholder="Tell us about your business and goals" rows="4"></textarea>
-        <button type="submit" class="btn-primary">Send Message</button>
-      </form>
     </div>
   </section>
 
@@ -203,8 +113,17 @@
 
   <script src="projects.js"></script>
   <script>
-    /* Marketing-only inquiry: no backend is connected yet, so just confirm on screen */
-    document.getElementById('mktForm').addEventListener('submit', e => {
+    /* Marketing-only inquiry: the form opens on demand. No backend is connected yet, so submit just confirms on screen */
+    const mktForm = document.getElementById('mktForm');
+    const mktToggle = document.getElementById('mktToggle');
+    function openMktForm() {
+      mktForm.hidden = false;
+      mktToggle.setAttribute('aria-expanded', 'true');
+      mktToggle.parentElement.hidden = true;
+    }
+    mktToggle.addEventListener('click', () => { openMktForm(); mktForm.querySelector('input[name=name]').focus(); });
+    if (location.hash === '#marketing-inquire') openMktForm();
+    mktForm.addEventListener('submit', e => {
       e.preventDefault();
       e.target.querySelector('button').hidden = true;
       document.getElementById('mktThanks').hidden = false;

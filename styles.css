@@ -64,6 +64,8 @@ nav a {
   font-weight: 500;
 }
 
+nav a[aria-current="page"]:not(.btn-nav) { color: var(--primary); }
+
 .btn-nav {
   background: var(--primary);
   color: #fff !important;
@@ -173,6 +175,28 @@ nav a {
   flex-wrap: wrap;
   margin-top: 30px;
 }
+
+.hero-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.hero-links a {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.hero-links a:hover { border-color: var(--primary); color: var(--primary); }
 
 /* Carousel */
 @property --accent {
@@ -587,6 +611,25 @@ section {
   padding: 90px 0;
 }
 
+/* Inner pages: footer stays at the bottom, back link sits above the heading */
+body:has(> main) { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; display: flex; flex-direction: column; }
+main > section:last-child { flex: 1; }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.back-link:hover { color: var(--primary); }
+.cta .back-link { display: block; text-align: left; color: #9ca3af; }
+.cta .back-link:hover { color: #fff; }
+
+#marketing { scroll-margin-top: 70px; }
+
 section h2 {
   font-size: 2rem;
   text-align: center;
@@ -676,6 +719,8 @@ section h2 {
 
 .cta h2 { color: #fff; }
 .cta p { color: #d1d5db; max-width: 550px; margin: 0 auto 30px; }
+.cta .cta-note { margin: 24px auto 0; font-size: 0.95rem; }
+.cta .cta-note a { color: #fff; text-decoration: underline; }
 
 .contact-form {
   max-width: 500px;
@@ -734,7 +779,9 @@ section h2 {
   margin: 8px 0 0;
 }
 
-.mkt-thanks[hidden], .mkt-form button[hidden] { display: none; }
+.mkt-thanks[hidden], .mkt-form[hidden], .mkt-start[hidden], .mkt-form button[hidden] { display: none; }
+
+.mkt-start { text-align: center; }
 
 /* Footer */
 footer {
@@ -756,7 +803,9 @@ footer .logo span { color: var(--primary); }
 
 /* Responsive */
 @media (max-width: 700px) {
-  nav ul { gap: 16px; font-size: 0.9rem; }
+  .nav-inner { height: auto; flex-wrap: wrap; justify-content: center; gap: 6px 24px; padding-top: 12px; padding-bottom: 12px; }
+  nav ul { gap: 14px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
+  .btn-nav { padding: 8px 14px; }
   .hero h1 { font-size: 2rem; }
   .cmp-head, .cmp-row { grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px; }
   .cmp-head span, .cmp-row > span { grid-column: 1 / -1; }
