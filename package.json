@@ -3,10 +3,16 @@
   "version": "1.0.0",
   "description": "WebWorks marketing site",
   "scripts": {
-    "dev": "live-server --port=3000 --open=. --watch=index.html,styles.css,projects.js,images",
+    "dev": "node scripts/build-client.js --local && live-server --port=3000 --open=. --watch=index.html,client.html,styles.css,projects.js,client.bundle.js,images",
+    "build": "node scripts/build-client.js",
     "shot": "node scripts/shot.js"
   },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "dotenv": "^16.4.0"
+  },
   "devDependencies": {
+    "esbuild": "^0.25.0",
     "live-server": "^1.2.2"
   }
 }

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Login | WebWorks</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="client.bundle.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
+      <nav>
+        <ul>
+          <li><a href="why-custom.html">Why Custom</a></li>
+          <li><a href="process.html">Process</a></li>
+          <li><a href="index.html#marketing">Marketing</a></li>
+          <li><a href="client.html" aria-current="page">Client Login</a></li>
+          <li><a href="contact.html" class="btn-nav">Get Started</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="client-section">
+      <div class="container">
+        <a class="back-link" href="index.html">&larr; Back to home</a>
+        <div class="client-card">
+          <h1>Client Account</h1>
+          <p id="client-intro">Sign in or create an account with a secure link sent to your email.</p>
+          <noscript>JavaScript is required to sign in and manage your profile.</noscript>
+          <p id="client-status" class="client-status" role="status" aria-live="polite"></p>
+
+          <form id="login-form" class="contact-form" hidden>
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required>
+            <button type="submit" class="btn-primary">Send Sign-in Link</button>
+          </form>
+
+          <form id="profile-form" class="contact-form" hidden>
+            <label for="profile-email">Email</label>
+            <input id="profile-email" type="email" readonly>
+            <label for="profile-name">Full name</label>
+            <input id="profile-name" name="full_name" type="text" autocomplete="name" maxlength="200">
+            <label for="profile-company">Company name</label>
+            <input id="profile-company" name="company_name" type="text" autocomplete="organization" maxlength="200">
+            <label for="profile-phone">Phone</label>
+            <input id="profile-phone" name="phone" type="tel" autocomplete="tel" maxlength="50">
+            <label for="profile-website">Website</label>
+            <input id="profile-website" name="website" type="url" autocomplete="url" maxlength="2048" placeholder="https://example.com">
+            <button type="submit" class="btn-primary">Save Profile</button>
+            <button type="button" class="client-signout" id="signout">Sign out</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div class="logo">Web<span>Works</span></div>
+      <p>&copy; 2026 WebWorks. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
