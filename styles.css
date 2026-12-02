@@ -764,35 +764,6 @@ section h2 {
 
 .contact-form button { align-self: center; margin-top: 8px; }
 
-/* Client account */
-.client-section { background: var(--light-bg); }
-.client-card {
-  max-width: 550px;
-  margin: 0 auto;
-  padding: 36px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-.client-card h1 { font-size: 2rem; text-align: center; margin-bottom: 12px; }
-.client-card > p { text-align: center; color: var(--gray); }
-.client-card .contact-form { margin-top: 24px; gap: 8px; }
-.client-card .contact-form[hidden] { display: none; }
-.client-card label { font-weight: 600; font-size: 0.95rem; margin-top: 8px; }
-.client-card input { background: var(--light-bg); border: 1px solid var(--border); }
-.client-card input[readonly] { color: var(--gray); }
-.client-card .client-status { margin-top: 16px; color: var(--primary); }
-.client-card .client-status.error { color: #b91c1c; }
-.client-signout {
-  border: 0;
-  background: none;
-  color: var(--primary);
-  cursor: pointer;
-  font: inherit;
-  font-weight: 600;
-}
-.client-card button:disabled { opacity: 0.6; cursor: wait; }
-
 /* Marketing-only inquiry (inside the marketing section) */
 .mkt-inquire {
   margin-top: 70px;
@@ -908,7 +879,6 @@ footer .logo span { color: var(--primary); }
 
 /* Responsive */
 @media (max-width: 700px) {
-  #marketing, .mkt-inquire { scroll-margin-top: 160px; }
   .nav-inner { height: auto; flex-wrap: wrap; justify-content: center; gap: 6px 24px; padding-top: 12px; padding-bottom: 12px; }
   nav ul { gap: 4px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
   nav a:not(.btn-nav) { padding: 6px 12px; }

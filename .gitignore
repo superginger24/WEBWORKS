@@ -7,4 +7,3 @@ dist/
 .specstory/
 .vercel
 .env*
-client.bundle.js
