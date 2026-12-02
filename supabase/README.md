@@ -9,7 +9,7 @@ The Get Started form (`contact.html`, `lead-form.js`) inserts each lead into the
 3. Deploy the site.
 4. Set up the confirmation email below.
 
-## Confirmation email (database webhook → Edge Function → Resend)
+## Confirmation email (database trigger → Edge Function → Resend)
 
 When a lead is inserted, a Supabase database webhook calls the [`lead-confirmation`](./functions/lead-confirmation) Edge Function. It emails the visitor a confirmation through [Resend](https://resend.com) and, optionally, emails you the lead details. Each lead's result is stored in `leads.confirmation_status` (`sent`, `skipped`, `failed`). A visitor's address gets at most one confirmation per 24 hours so the form can't be used to spam someone.
 
@@ -35,11 +35,13 @@ npx supabase functions deploy lead-confirmation --no-verify-jwt
 
 ### 3. Create the webhook
 
-In the dashboard, open **Database → Webhooks → Create a new hook**:
+Run [`migrations/20261202150000_lead_webhook.sql`](./migrations/20261202150000_lead_webhook.sql) in the SQL Editor. It adds a trigger on `leads` that calls the function (through `pg_net`) and never blocks a lead from saving if the email step fails. The trigger reads the shared secret from Supabase Vault, so store the same value as `WEBHOOK_SECRET` once (replace the value; don't commit it):
 
-- **Table:** `leads`, **Events:** Insert
-- **Type:** Supabase Edge Functions → `lead-confirmation`, method `POST`
-- **HTTP headers:** add `x-webhook-secret` with the same value as `WEBHOOK_SECRET`
+```sql
+select vault.create_secret('<WEBHOOK_SECRET value>', 'lead_webhook_secret');
+```
+
+(To change it later, use `vault.update_secret` or the dashboard's Vault page.)
 
 Submit a test lead using an address you can check. If nothing arrives, look at `confirmation_status` in the table and the function's **Logs** in the dashboard.
 
