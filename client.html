@@ -29,36 +29,14 @@
         <a class="back-link" href="index.html">&larr; Back to home</a>
         <div class="client-card">
           <h1>Client Account</h1>
-          <p id="client-intro">Sign in to your account or create one to get started.</p>
+          <p id="client-intro">Sign in or create an account with a secure link sent to your email.</p>
           <noscript>JavaScript is required to sign in and manage your profile.</noscript>
           <p id="client-status" class="client-status" role="status" aria-live="polite"></p>
 
           <form id="login-form" class="contact-form" hidden>
             <label for="login-email">Email</label>
             <input id="login-email" name="email" type="email" autocomplete="email" required>
-            <label for="login-password">Password</label>
-            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
-            <button type="submit" class="btn-primary">Sign In</button>
-            <button type="button" class="client-signout" id="show-signup">Create an account</button>
-          </form>
-
-          <form id="signup-form" class="contact-form" hidden>
-            <label for="signup-name">Full name</label>
-            <input id="signup-name" name="full_name" type="text" autocomplete="name" maxlength="200" required>
-            <label for="signup-company">Company name</label>
-            <input id="signup-company" name="company_name" type="text" autocomplete="organization" maxlength="200">
-            <label for="signup-phone">Phone</label>
-            <input id="signup-phone" name="phone" type="tel" autocomplete="tel" maxlength="50">
-            <label for="signup-website">Website</label>
-            <input id="signup-website" name="website" type="url" autocomplete="url" maxlength="2048" placeholder="https://example.com">
-            <label for="signup-email">Email</label>
-            <input id="signup-email" name="email" type="email" autocomplete="email" required>
-            <label for="signup-password">Password</label>
-            <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
-            <label for="signup-confirm">Confirm password</label>
-            <input id="signup-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required>
-            <button type="submit" class="btn-primary">Create Account</button>
-            <button type="button" class="client-signout" id="show-login">Already have an account? Sign in</button>
+            <button type="submit" class="btn-primary">Send Sign-in Link</button>
           </form>
 
           <form id="profile-form" class="contact-form" hidden>

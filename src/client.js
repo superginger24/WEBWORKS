@@ -4,14 +4,12 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { flowType: 'pkce' }
 });
 const loginForm = document.getElementById('login-form');
-const signupForm = document.getElementById('signup-form');
 const profileForm = document.getElementById('profile-form');
 const status = document.getElementById('client-status');
 const intro = document.getElementById('client-intro');
 const fields = ['full_name', 'company_name', 'phone', 'website'];
 let currentUser = null;
 let viewVersion = 0;
-let signupInProgress = false;
 
 function message(text, isError = false) {
   status.textContent = text;
@@ -22,12 +20,11 @@ async function showSession(session) {
   const version = ++viewVersion;
   currentUser = null;
   loginForm.hidden = true;
-  signupForm.hidden = true;
   profileForm.hidden = true;
   profileForm.reset();
   message('');
   if (!session) {
-    intro.textContent = 'Sign in to your account or create one to get started.';
+    intro.textContent = 'Sign in or create an account with a secure link sent to your email.';
     loginForm.hidden = false;
     return;
   }
@@ -61,83 +58,17 @@ loginForm.addEventListener('submit', async event => {
   event.preventDefault();
   const button = loginForm.querySelector('button[type="submit"]');
   button.disabled = true;
-  message('Signing in...');
+  message('Sending your sign-in link...');
   try {
-    const { error } = await supabase.auth.signInWithPassword({
+    const { error } = await supabase.auth.signInWithOtp({
       email: loginForm.elements.email.value.trim(),
-      password: loginForm.elements.password.value
+      options: { emailRedirectTo: new URL('client.html', window.location.href).href, shouldCreateUser: true }
     });
     if (error) throw error;
-    loginForm.elements.password.value = '';
+    message('Check your email for your sign-in link. Open it in this browser.');
   } catch (error) {
-    message('Could not sign in: ' + error.message, true);
+    message('Could not send the sign-in link: ' + error.message, true);
   } finally {
-    button.disabled = false;
-  }
-});
-
-document.getElementById('show-signup').addEventListener('click', () => {
-  loginForm.hidden = true;
-  signupForm.hidden = false;
-  intro.textContent = 'Create your account and confirm your email to get started.';
-  message('');
-  signupForm.elements.full_name.focus();
-});
-
-document.getElementById('show-login').addEventListener('click', () => {
-  signupForm.hidden = true;
-  loginForm.hidden = false;
-  intro.textContent = 'Sign in to your account or create one to get started.';
-  message('');
-  loginForm.elements.email.focus();
-});
-
-signupForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  const password = signupForm.elements.password.value;
-  if (password !== signupForm.elements.confirm_password.value) {
-    message('Passwords do not match.', true);
-    signupForm.elements.confirm_password.focus();
-    return;
-  }
-  const fullName = signupForm.elements.full_name.value.trim();
-  if (!fullName) {
-    message('Please enter your full name.', true);
-    signupForm.elements.full_name.focus();
-    return;
-  }
-  const button = signupForm.querySelector('button[type="submit"]');
-  button.disabled = true;
-  message('Creating your account...');
-  const email = signupForm.elements.email.value.trim();
-  const profile = {};
-  fields.forEach(name => { profile[name] = signupForm.elements[name].value.trim(); });
-  signupInProgress = true;
-  try {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: new URL('client.html', window.location.href).href,
-        data: profile
-      }
-    });
-    if (error) throw error;
-    if (data.session) {
-      const { error: signOutError } = await supabase.auth.signOut();
-      if (signOutError) throw signOutError;
-      throw new Error('Email confirmation is not enabled. Contact the site administrator.');
-    }
-    signupForm.reset();
-    signupForm.hidden = true;
-    loginForm.hidden = false;
-    loginForm.elements.email.value = email;
-    intro.textContent = 'Sign in to your account or create one to get started.';
-    message('If the account can be created, check your email to confirm it before signing in.');
-  } catch (error) {
-    message('Could not create your account: ' + error.message, true);
-  } finally {
-    signupInProgress = false;
     button.disabled = false;
   }
 });
@@ -180,14 +111,14 @@ document.getElementById('signout').addEventListener('click', async event => {
 async function initialize() {
   const { data, error } = await supabase.auth.getSession();
   if (error) {
-    intro.textContent = 'Your email confirmation could not be completed.';
+    intro.textContent = 'Your sign-in link could not be completed.';
     message(error.message, true);
     loginForm.hidden = false;
   } else {
     await showSession(data.session);
   }
   supabase.auth.onAuthStateChange((event, session) => {
-    if (!signupInProgress && (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED')) {
+    if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
       setTimeout(() => { showSession(session).catch(error => message(error.message, true)); }, 0);
     }
   });
