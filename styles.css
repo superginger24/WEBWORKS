@@ -50,6 +50,8 @@ ul { list-style: none; }
 }
 
 .logo span { color: var(--primary); }
+a.logo { text-decoration: none; cursor: pointer; }
+a.logo:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; border-radius: 4px; }
 
 nav ul {
   display: flex;

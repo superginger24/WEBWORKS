@@ -10,7 +10,7 @@
 
   <header class="navbar">
     <div class="container nav-inner">
-      <div class="logo">Web<span>Works</span></div>
+      <a class="logo" id="homeLink" href="index.html" aria-label="WebWorks home">Web<span>Works</span></a>
       <nav>
         <ul>
           <li><a href="#why">Why Custom</a></li>
@@ -181,6 +181,14 @@
   </footer>
 
   <script src="projects.js"></script>
+  <script>
+    /* Logo: already home -> smooth scroll to top; elsewhere the link navigates home */
+    document.getElementById('homeLink').addEventListener('click', e => {
+      e.preventDefault();
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  </script>
   <script>
     (function () {
       const root   = document.getElementById('carousel');
