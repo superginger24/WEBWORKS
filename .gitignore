@@ -5,3 +5,5 @@ npm-debug.log*
 dist/
 .env
 .specstory/
+.vercel
+.env*

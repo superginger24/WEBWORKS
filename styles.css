@@ -25,6 +25,10 @@ h1, h2, h3 { line-height: 1.2; }
 
 a { text-decoration: none; }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 ul { list-style: none; }
 
 /* Navbar */
@@ -56,22 +60,41 @@ a.logo:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; b
 nav ul {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 6px;
 }
 
 nav a {
   color: var(--dark);
-  font-weight: 500;
+  font-family: inherit;
+  font-weight: 800;
 }
 
-nav a[aria-current="page"]:not(.btn-nav) { color: var(--primary); }
+/* Nav links: pill buttons with a soft indigo hover / current state */
+nav a:not(.btn-nav) {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+nav a:not(.btn-nav):hover,
+nav a[aria-current="page"]:not(.btn-nav) {
+  background: #e0e7ff;
+  color: var(--primary);
+}
+
+nav a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
 .btn-nav {
   background: var(--primary);
   color: #fff !important;
   padding: 10px 20px;
   border-radius: 8px;
+  margin-left: 10px;
+  transition: background 0.2s, transform 0.2s;
 }
+
+.btn-nav:hover { background: var(--primary-dark); transform: translateY(-1px); }
 
 /* Buttons */
 .btn-primary {
@@ -763,14 +786,67 @@ section h2 {
 }
 
 .mkt-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 16px;
-  text-align: left;
-  font-size: 0.95rem;
+  border: none;
+  text-align: center;
 }
 
-.mkt-options label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.mkt-options legend {
+  width: 100%;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.mkt-options legend span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--gray);
+}
+
+.mkt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Toggle chips: same look as the hero buttons, filled when selected */
+.chip { cursor: pointer; }
+
+.contact-form .chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  pointer-events: none;
+}
+
+.chip span {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  user-select: none;
+}
+
+.chip:hover span { border-color: var(--primary); color: var(--primary); }
+
+.chip input:checked + span {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.chip input:checked + span::before { content: "\2713\00a0"; }
+
+.chip input:focus-visible + span { outline: 3px solid var(--primary); outline-offset: 2px; }
 
 .mkt-thanks {
   color: var(--primary);
@@ -804,14 +880,14 @@ footer .logo span { color: var(--primary); }
 /* Responsive */
 @media (max-width: 700px) {
   .nav-inner { height: auto; flex-wrap: wrap; justify-content: center; gap: 6px 24px; padding-top: 12px; padding-bottom: 12px; }
-  nav ul { gap: 14px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
-  .btn-nav { padding: 8px 14px; }
+  nav ul { gap: 4px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
+  nav a:not(.btn-nav) { padding: 6px 12px; }
+  .btn-nav { padding: 8px 14px; margin-left: 6px; }
   .hero h1 { font-size: 2rem; }
   .cmp-head, .cmp-row { grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px; }
   .cmp-head span, .cmp-row > span { grid-column: 1 / -1; }
   .cmp-row .us { margin: 0; padding: 10px; border-radius: 8px; }
   .carousel-track { height: 300px; }
-  .mkt-options { grid-template-columns: 1fr; }
   .carousel-glow { height: 300px; }
   .slide { transform:
       perspective(1600px)
