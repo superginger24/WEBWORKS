@@ -29,7 +29,7 @@
         <ul class="hero-services" aria-label="What we do">
           <li><a href="#services">Custom Websites</a></li>
           <li><a href="redesign.html">Website Redesigns</a></li>
-          <li><a href="#marketing">Marketing &amp; SEO</a></li>
+          <li><a href="marketing.html">Marketing &amp; SEO</a></li>
         </ul>
         <div class="hero-actions">
           <a href="contact.html" class="btn-primary">Get Your Custom Site <span aria-hidden="true">&rarr;</span></a>
@@ -97,7 +97,7 @@
           <article class="num-card reveal">
             <h3><span class="n">03</span>Marketing</h3>
             <p>SEO, paid ads, social content, and clear reporting, alongside your build or on its own for existing businesses.</p>
-            <a class="text-link" href="#marketing">See marketing options <span aria-hidden="true">&rarr;</span></a>
+            <a class="text-link" href="marketing.html">Take the marketing questionnaire <span aria-hidden="true">&rarr;</span></a>
           </article>
         </div>
       </div>
@@ -112,35 +112,15 @@
         </div>
 
         <div class="grid-2">
-          <article class="num-card reveal"><h3><span class="n">01</span>SEO &amp; Local Visibility</h3><p>Get found by the customers already searching for you.</p></article>
-          <article class="num-card reveal"><h3><span class="n">02</span>Paid Ads</h3><p>Google, Meta, and TikTok campaigns built around your goals.</p></article>
-          <article class="num-card reveal"><h3><span class="n">03</span>Social &amp; Content</h3><p>Content creation and management that fits your brand voice.</p></article>
-          <article class="num-card reveal"><h3><span class="n">04</span>Strategy &amp; Reporting</h3><p>Conversion tracking, competitor analysis, and clear monthly insight.</p></article>
+          <a class="num-card reveal" href="marketing.html?service=seo"><h3><span class="n">01</span>SEO &amp; Local Visibility</h3><p>Get found by the customers already searching for you.</p><span class="text-link">Start the questionnaire <span aria-hidden="true">&rarr;</span></span></a>
+          <a class="num-card reveal" href="marketing.html?service=paid-ads"><h3><span class="n">02</span>Paid Ads</h3><p>Google, Meta, and TikTok campaigns built around your goals.</p><span class="text-link">Start the questionnaire <span aria-hidden="true">&rarr;</span></span></a>
+          <a class="num-card reveal" href="marketing.html?service=social-content"><h3><span class="n">03</span>Social &amp; Content</h3><p>Content creation and management that fits your brand voice.</p><span class="text-link">Start the questionnaire <span aria-hidden="true">&rarr;</span></span></a>
+          <a class="num-card reveal" href="marketing.html?service=strategy-reporting"><h3><span class="n">04</span>Strategy &amp; Reporting</h3><p>Conversion tracking, competitor analysis, and clear monthly insight.</p><span class="text-link">Start the questionnaire <span aria-hidden="true">&rarr;</span></span></a>
         </div>
 
-        <div class="mkt-inquire reveal" id="marketing-inquire">
-          <h3>Just need <em>marketing?</em></h3>
-          <p>You don't need a new website to work with us. Tell us about your business and goals and we'll come back with a marketing plan. No pressure, no obligation.</p>
-          <div class="mkt-start"><button type="button" class="btn-primary" id="mktToggle" aria-expanded="false" aria-controls="mktForm">Request a Marketing Plan</button></div>
-
-          <form class="contact-form mkt-form" id="mktForm" hidden>
-            <input type="hidden" name="inquiry_type" value="marketing-only">
-            <input type="text" name="name" placeholder="Name" required>
-            <input type="email" name="email" placeholder="Email" required>
-            <input type="text" name="website" placeholder="Your website (if you have one)">
-            <fieldset class="mkt-options">
-              <legend>What do you need? <span>Pick any that apply</span></legend>
-              <div class="mkt-chips">
-                <label class="chip"><input type="checkbox" name="services" value="seo"><span>SEO &amp; Local Visibility</span></label>
-                <label class="chip"><input type="checkbox" name="services" value="paid-ads"><span>Paid Ads</span></label>
-                <label class="chip"><input type="checkbox" name="services" value="social-content"><span>Social &amp; Content</span></label>
-                <label class="chip"><input type="checkbox" name="services" value="strategy-reporting"><span>Strategy &amp; Reporting</span></label>
-              </div>
-            </fieldset>
-            <textarea name="message" placeholder="Tell us about your business and marketing goals" rows="4"></textarea>
-            <button type="submit" class="btn-primary">Send Request</button>
-            <p class="mkt-thanks" id="mktThanks" role="status" hidden>Thanks! We'll be in touch soon.</p>
-          </form>
+        <div class="cmp-cta reveal">
+          <a href="marketing.html" class="btn-primary">Take the Marketing Questionnaire <span aria-hidden="true">&rarr;</span></a>
+          <p class="cta-note">No website needed. Tell us about your business and goals and we'll come back with a plan.</p>
         </div>
       </div>
     </section>
@@ -180,7 +160,7 @@
         <li><a href="why-custom.html"><span>02</span>Why Custom</a></li>
         <li><a href="process.html"><span>03</span>Process</a></li>
         <li><a href="redesign.html"><span>04</span>Redesigns</a></li>
-        <li><a href="#marketing"><span>05</span>Marketing</a></li>
+        <li><a href="marketing.html"><span>05</span>Marketing</a></li>
         <li><a href="contact.html"><span>06</span>Get Started</a></li>
       </ul>
     </nav>
@@ -188,23 +168,6 @@
 
   <script src="projects.js"></script>
   <script src="site.js"></script>
-  <script>
-    /* Marketing-only inquiry: the form opens on demand. No backend is connected yet, so submit just confirms on screen */
-    const mktForm = document.getElementById('mktForm');
-    const mktToggle = document.getElementById('mktToggle');
-    function openMktForm() {
-      mktForm.hidden = false;
-      mktToggle.setAttribute('aria-expanded', 'true');
-      mktToggle.parentElement.hidden = true;
-    }
-    mktToggle.addEventListener('click', () => { openMktForm(); mktForm.querySelector('input[name=name]').focus(); });
-    if (location.hash === '#marketing-inquire') openMktForm();
-    mktForm.addEventListener('submit', e => {
-      e.preventDefault();
-      e.target.querySelector('button').hidden = true;
-      document.getElementById('mktThanks').hidden = false;
-    });
-  </script>
   <script>
     /* Work carousel: one scroll-snap card per entry in projects.js, plus a closing "your project" card */
     (function () {

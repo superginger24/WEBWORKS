@@ -326,18 +326,23 @@ a.work-card:hover img { transform: scale(1.03); }
 .num-card h3 .n { font-size: 1.05rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--accent); min-width: 1.6em; }
 .num-card p { color: var(--muted); font-size: 1.05rem; max-width: 760px; }
 .num-card .text-link { margin-top: 20px; }
+a.num-card { display: block; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 1100px; margin: 0 auto; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1100px; margin: 0 auto; }
 .grid-2 .num-card h3, .grid-3 .num-card h3 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 400; flex-direction: column; gap: 10px; }
 
-/* Marketing inquiry */
-.mkt-inquire { max-width: 760px; margin: clamp(56px, 8vw, 96px) auto 0; padding: clamp(28px, 5vw, 56px); border-radius: 28px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); text-align: center; }
-.mkt-inquire h3 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 300; margin-bottom: 14px; }
-.mkt-inquire > p { color: var(--muted); margin-bottom: 28px; }
-.mkt-options { border: none; text-align: center; margin: 4px 0; }
-.mkt-options legend { width: 100%; margin-bottom: 14px; font-weight: 500; }
-.mkt-options legend span { display: block; font-size: 0.85rem; font-weight: 400; color: var(--muted); }
-.mkt-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+/* Marketing questionnaire */
+.q-card { max-width: 760px; margin: 0 auto; padding: clamp(24px, 5vw, 52px); border-radius: 28px; border: 1px solid var(--line); background: var(--card); }
+.q-card .contact-form { max-width: none; gap: 36px; }
+.q-block { display: grid; gap: 14px; border: 0; min-width: 0; }
+.q-block > legend, .q-block > h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 4px; padding: 0; display: flex; align-items: baseline; gap: 14px; }
+.q-block > legend .n, .q-block > h2 .n { font-size: 1rem; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; }
+.q-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: grid; gap: 8px; }
+.field > span { font-size: 0.9rem; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
+.field > span i { font-style: normal; color: var(--muted); font-weight: 400; }
+.hint { font-size: 0.9rem; color: var(--muted); margin: -6px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { cursor: pointer; }
 .contact-form .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; pointer-events: none; }
 .chip span { display: inline-block; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.22); font-size: 0.95rem; font-weight: 500; padding: 10px 20px; border-radius: 999px; transition: all 0.2s; user-select: none; }
@@ -345,7 +350,14 @@ a.work-card:hover img { transform: scale(1.03); }
 .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #06122d; }
 .chip input:checked + span::before { content: '\2713\00a0'; }
 .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
-.mkt-thanks { color: var(--accent); font-weight: 500; text-align: center; margin-top: 8px; }
+.q-submit { display: grid; justify-items: center; gap: 14px; }
+.q-submit .lead-status { min-height: 1.4em; }
+.q-card[data-done] .contact-form { display: none; }
+.q-thanks { display: none; text-align: center; padding: 24px 0; }
+.q-card[data-done] .q-thanks { display: block; }
+.q-thanks h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 14px; }
+.q-thanks p { color: var(--muted); font-size: 1.1rem; margin-bottom: 28px; }
+@media (max-width: 600px) { .q-row { grid-template-columns: 1fr; } }
 
 /* Forms */
 .contact-form { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; text-align: left; }
@@ -361,7 +373,21 @@ a.work-card:hover img { transform: scale(1.03); }
   transition: border-color 0.2s, background 0.2s;
 }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(214, 226, 250, 0.55); }
-.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--accent); background: rgba(255, 255, 255, 0.1); }
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { outline: none; border-color: var(--accent); background: rgba(255, 255, 255, 0.1); }
+.contact-form select {
+  width: 100%;
+  padding: 18px 44px 18px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238ec5ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 20px;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.contact-form select option { background: #0a1c45; color: #fff; }
 .contact-form button { align-self: center; margin-top: 8px; }
 .contact-form .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .contact-form .lead-status { text-align: center; margin: 0; min-height: 1.4em; font-size: 0.95rem; color: var(--accent); }

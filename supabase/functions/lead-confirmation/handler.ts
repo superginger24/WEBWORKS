@@ -14,6 +14,12 @@ interface Lead {
   email: string;
   phone?: string | null;
   business?: string | null;
+  inquiry_type?: string | null;
+  website?: string | null;
+  industry?: string | null;
+  services?: string | null;
+  ad_budget?: string | null;
+  timeline?: string | null;
   message?: string | null;
   source?: string | null;
   confirmation_status?: string | null;
@@ -118,10 +124,11 @@ export async function handle(req: Request, env: Env, fetchFn: Fetch = fetch): Pr
           idempotencyKey: 'lead-notification-' + lead.id,
           to: env.NOTIFY_EMAIL,
           replyTo: lead.email,
-          subject: 'New lead: ' + lead.name.replace(/[\r\n]+/g, ' ').slice(0, 100),
+          subject: (lead.inquiry_type === 'marketing' ? 'New marketing lead: ' : 'New lead: ') + lead.name.replace(/[\r\n]+/g, ' ').slice(0, 100),
           html:
             '<table cellpadding="4">' +
-            [['Name', lead.name], ['Email', lead.email], ['Phone', lead.phone], ['Business', lead.business], ['Message', lead.message], ['Page', lead.source]]
+            [['Name', lead.name], ['Email', lead.email], ['Phone', lead.phone], ['Business', lead.business], ['Website', lead.website], ['Industry', lead.industry], ['Needs', lead.services], ['Ad budget', lead.ad_budget], ['Start', lead.timeline], ['Message', lead.message], ['Page', lead.source]]
+              .filter(([, value]) => value)
               .map(([label, value]) => '<tr><td><b>' + label + '</b></td><td>' + escapeHtml(value ?? '') + '</td></tr>')
               .join('') +
             '</table>'

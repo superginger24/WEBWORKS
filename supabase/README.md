@@ -1,13 +1,13 @@
 # Lead capture with Supabase
 
-The Get Started form (`contact.html`, `lead-form.js`) inserts each lead into the `public.leads` table through Supabase's REST API.
+The Get Started form (`contact.html`) and the Marketing questionnaire (`marketing.html`) both use `lead-form.js` to insert each submission into the `public.leads` table through Supabase's REST API. Questionnaire answers (industry, needs, ad budget, timing, website) are stored in extra columns, and `inquiry_type` is `marketing` for those rows.
 
 ## Setup
 
-1. Open your Supabase project's **SQL Editor** and run, in order, [`migrations/20261202134000_leads.sql`](./migrations/20261202134000_leads.sql) and [`migrations/20261202140000_lead_confirmation_status.sql`](./migrations/20261202140000_lead_confirmation_status.sql).
-2. Submit a test lead on the Get Started page, then view it under **Table Editor → leads**.
+1. Open your Supabase project's **SQL Editor** and run, in order, [`migrations/20261202134000_leads.sql`](./migrations/20261202134000_leads.sql), [`migrations/20261202140000_lead_confirmation_status.sql`](./migrations/20261202140000_lead_confirmation_status.sql) and [`migrations/20261202160000_marketing_questionnaire.sql`](./migrations/20261202160000_marketing_questionnaire.sql). The last one is required before the Marketing questionnaire can save; until it runs, that form shows an error (the Get Started form is unaffected).
+2. Submit a test lead on the Get Started page and the Marketing questionnaire, then view them under **Table Editor → leads**.
 3. Deploy the site.
-4. Set up the confirmation email below.
+4. Set up the confirmation email below. Redeploy the function after pulling changes so the owner alert includes the questionnaire answers.
 
 ## Confirmation email (database trigger → Edge Function → Resend)
 
