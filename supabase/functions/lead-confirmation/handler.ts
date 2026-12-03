@@ -92,11 +92,14 @@ export async function handle(req: Request, env: Env, fetchFn: Fetch = fetch): Pr
 
   try {
     const siteName = env.SITE_NAME || 'WebWorks';
+    const isMarketing = lead.inquiry_type === 'marketing';
 
     // Limit repeat emails to the same address so the form can't be used to spam someone.
+    // Each form type is tracked separately so a Get Started message doesn't suppress a marketing confirmation.
     const since = new Date(Date.now() - DUPLICATE_WINDOW_MS).toISOString();
     const recent = await rest(
       'leads?select=id&confirmation_status=eq.sent&email=eq.' + encodeURIComponent(lead.email) +
+        '&inquiry_type=' + (isMarketing ? 'eq.marketing' : 'neq.marketing') +
         '&created_at=gte.' + encodeURIComponent(since) + '&limit=1'
     );
     if (!recent.ok) throw new Error('Duplicate check failed: ' + recent.status);
@@ -108,10 +111,12 @@ export async function handle(req: Request, env: Env, fetchFn: Fetch = fetch): Pr
       await sendMail(env, fetchFn, {
         idempotencyKey: 'lead-confirmation-' + lead.id,
         to: lead.email,
-        subject: 'We received your message - ' + siteName,
+        subject: (isMarketing ? 'We received your marketing request - ' : 'We received your message - ') + siteName,
         html:
           '<p>Hi ' + escapeHtml(lead.name.slice(0, 100)) + ',</p>' +
-          '<p>Thanks for reaching out to ' + escapeHtml(siteName) + '. We received your message and will get back to you shortly.</p>' +
+          (isMarketing
+            ? '<p>Thanks for telling ' + escapeHtml(siteName) + ' about your marketing needs. We received your request and will review your details and come back with a tailored marketing plan shortly.</p>'
+            : '<p>Thanks for reaching out to ' + escapeHtml(siteName) + '. We received your message and will get back to you shortly.</p>') +
           '<p>If you didn\'t submit this request, you can safely ignore this email.</p>' +
           '<p>- The ' + escapeHtml(siteName) + ' team</p>'
       });
