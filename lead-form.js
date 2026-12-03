@@ -9,20 +9,53 @@ const FIELDS = ['name', 'email', 'phone', 'business', 'website', 'industry', 'ad
 const form = document.getElementById('lead-form');
 const statusEl = document.getElementById('lead-status');
 const defaultSuccess = 'Thanks! We received your message and will be in touch soon.';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function setStatus(text, isError = false) {
   statusEl.textContent = text;
   statusEl.classList.toggle('error', isError);
 }
 
-function showSuccess() {
-  const panel = form.closest('.q-card');
-  if (form.hasAttribute('data-done-panel') && panel) {
-    panel.setAttribute('data-done', '');
-    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else {
-    setStatus(form.dataset.success || defaultSuccess);
-  }
+// Fade the form out, then grow/shrink the card to fit a thank-you panel that fades in.
+function showSuccess(email) {
+  const wrap = form.parentElement;
+  const thanks = wrap.querySelector('.thanks');
+  if (!thanks) { setStatus(defaultSuccess); return; }
+
+  const emailEl = thanks.querySelector('[data-thanks-email]');
+  if (emailEl) emailEl.textContent = email || 'the email you gave us';
+
+  const reveal = () => {
+    const startHeight = wrap.offsetHeight;
+    form.hidden = true;
+    form.reset();
+    form.classList.remove('is-leaving');
+    thanks.hidden = false;
+    if (reduceMotion) {
+      thanks.classList.add('in');
+      thanks.focus({ preventScroll: true });
+      return;
+    }
+    wrap.style.height = 'auto';
+    const endHeight = wrap.offsetHeight;
+    wrap.style.height = startHeight + 'px';
+    void wrap.offsetHeight;
+    wrap.classList.add('is-animating');
+    wrap.style.height = endHeight + 'px';
+    requestAnimationFrame(() => thanks.classList.add('in'));
+    setTimeout(() => {
+      wrap.classList.remove('is-animating');
+      wrap.style.height = '';
+      thanks.focus({ preventScroll: true });
+    }, 600);
+  };
+
+  if (reduceMotion) { reveal(); return; }
+  // Bring the card to the top of the screen while the form fades, so the swap happens in view
+  const top = window.scrollY + wrap.getBoundingClientRect().top - 120;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  form.classList.add('is-leaving');
+  setTimeout(reveal, 450);
 }
 
 form.addEventListener('submit', async event => {
@@ -32,8 +65,7 @@ form.addEventListener('submit', async event => {
 
   // Hidden honeypot: real visitors leave it empty. Pretend success to bots.
   if (data.get('nickname')) {
-    form.reset();
-    showSuccess();
+    showSuccess(String(data.get('email') || ''));
     return;
   }
 
@@ -58,9 +90,8 @@ form.addEventListener('submit', async event => {
       body: JSON.stringify(payload)
     });
     if (!response.ok) throw new Error('Request failed: ' + response.status);
-    form.reset();
     setStatus('');
-    showSuccess();
+    showSuccess(payload.email);
   } catch (error) {
     setStatus('Sorry, something went wrong. Please try again in a moment.', true);
   } finally {

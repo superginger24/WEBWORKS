@@ -352,11 +352,29 @@ a.num-card { display: block; }
 .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
 .q-submit { display: grid; justify-items: center; gap: 14px; }
 .q-submit .lead-status { min-height: 1.4em; }
-.q-card[data-done] .contact-form { display: none; }
-.q-thanks { display: none; text-align: center; padding: 24px 0; }
-.q-card[data-done] .q-thanks { display: block; }
-.q-thanks h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 14px; }
-.q-thanks p { color: var(--muted); font-size: 1.1rem; margin-bottom: 28px; }
+
+/* Thank-you state shown in place of a form after it is sent */
+.form-wrap { position: relative; }
+.form-wrap.is-animating { overflow: hidden; transition: height 0.5s var(--ease); }
+.form-wrap .contact-form { transition: opacity 0.3s ease, transform 0.3s ease; }
+.form-wrap .contact-form.is-leaving { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.thanks { text-align: center; padding: clamp(16px, 4vw, 40px) 0; opacity: 0; transform: translateY(14px); transition: opacity 0.5s var(--ease) 0.1s, transform 0.5s var(--ease) 0.1s; }
+.thanks.in { opacity: 1; transform: none; }
+.thanks h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 22px 0 12px; }
+.thanks p { color: var(--muted); font-size: 1.1rem; max-width: 460px; margin: 0 auto 28px; }
+.thanks p b { color: #fff; font-weight: 500; }
+.thanks:focus { outline: none; }
+.thanks-check { width: 76px; height: 76px; margin: 0 auto; }
+.thanks-check svg { width: 100%; height: 100%; fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.thanks-check circle { stroke-dasharray: 151; stroke-dashoffset: 151; }
+.thanks-check path { stroke-dasharray: 40; stroke-dashoffset: 40; }
+.thanks.in .thanks-check circle { animation: draw 0.7s var(--ease) 0.15s forwards; }
+.thanks.in .thanks-check path { animation: draw 0.45s var(--ease) 0.65s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .form-wrap.is-animating, .form-wrap .contact-form, .thanks { transition: none; }
+  .thanks.in .thanks-check circle, .thanks.in .thanks-check path { animation: none; stroke-dashoffset: 0; }
+}
 @media (max-width: 600px) { .q-row { grid-template-columns: 1fr; } }
 
 /* Forms */

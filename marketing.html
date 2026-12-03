@@ -35,8 +35,8 @@
   <main class="grad-flow">
     <section class="section">
       <div class="container">
-        <div class="q-card" id="questionnaire">
-          <form class="contact-form" id="lead-form" data-done-panel>
+        <div class="q-card form-wrap" id="questionnaire">
+          <form class="contact-form" id="lead-form">
             <input type="hidden" name="inquiry_type" value="marketing">
 
             <fieldset class="q-block">
@@ -106,9 +106,10 @@
             </div>
           </form>
 
-          <div class="q-thanks" role="status">
+          <div class="thanks" hidden role="status" aria-live="polite" tabindex="-1">
+            <div class="thanks-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>
             <h2>Thank you!</h2>
-            <p>We received your request and will be in touch soon with next steps.</p>
+            <p>We received your marketing request and will review your details. We'll be in touch at <b data-thanks-email></b> with your tailored plan.</p>
             <a href="index.html" class="btn-primary">Back to home</a>
           </div>
         </div>

@@ -28,7 +28,7 @@
         <h1>Ready for a site that's <em>actually yours?</em></h1>
         <p class="lead">Tell us about your business and we'll come back with a custom plan and design direction. No pressure, no obligation.</p>
 
-        <div class="form-card" style="margin-top:48px">
+        <div class="form-card form-wrap" style="margin-top:48px">
           <form class="contact-form" id="lead-form">
             <input type="text" name="name" placeholder="Name" autocomplete="name" maxlength="200" required>
             <input type="email" name="email" placeholder="Email" autocomplete="email" maxlength="254" required>
@@ -39,6 +39,12 @@
             <button type="submit" class="btn-primary">Send Message <span aria-hidden="true">&rarr;</span></button>
             <p id="lead-status" class="lead-status" role="status" aria-live="polite"></p>
           </form>
+          <div class="thanks" hidden role="status" aria-live="polite" tabindex="-1">
+            <div class="thanks-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>
+            <h2>Thank you!</h2>
+            <p>We received your message and will come back with a custom plan and design direction. We'll be in touch at <b data-thanks-email></b>.</p>
+            <a href="index.html" class="btn-primary">Back to home</a>
+          </div>
         </div>
         <p class="cta-note">Only need marketing? <a href="marketing.html">Start here</a>.</p>
       </div>
