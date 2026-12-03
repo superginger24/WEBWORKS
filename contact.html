@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Get Started | WebWorks</title>
 <link rel="stylesheet" href="styles.css">
+<script defer src="lead-form.js"></script>
 </head>
 <body>
 
@@ -28,11 +29,15 @@
         <a class="back-link" href="index.html">&larr; Back to home</a>
         <h2>Ready for a site that's actually yours?</h2>
         <p>Tell us about your business and we'll come back with a custom plan and design direction. No pressure, no obligation.</p>
-        <form class="contact-form">
-          <input type="text" placeholder="Name" required>
-          <input type="email" placeholder="Email" required>
-          <textarea placeholder="Tell us about your business and goals" rows="4"></textarea>
+        <form class="contact-form" id="lead-form">
+          <input type="text" name="name" placeholder="Name" autocomplete="name" maxlength="200" required>
+          <input type="email" name="email" placeholder="Email" autocomplete="email" maxlength="254" required>
+          <input type="tel" name="phone" placeholder="Phone (optional)" autocomplete="tel" maxlength="50">
+          <input type="text" name="business" placeholder="Business name (optional)" autocomplete="organization" maxlength="200">
+          <textarea name="message" placeholder="Tell us about your business and goals" rows="4" maxlength="5000"></textarea>
+          <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn-primary">Send Message</button>
+          <p id="lead-status" class="lead-status" role="status" aria-live="polite"></p>
         </form>
         <p class="cta-note">Only need marketing? <a href="index.html#marketing-inquire">Start here</a>.</p>
       </div>

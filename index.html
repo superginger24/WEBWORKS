@@ -90,12 +90,15 @@
           <input type="text" name="name" placeholder="Name" required>
           <input type="email" name="email" placeholder="Email" required>
           <input type="text" name="website" placeholder="Your website (if you have one)">
-          <div class="mkt-options">
-            <label><input type="checkbox" name="services" value="seo"> SEO &amp; Local Visibility</label>
-            <label><input type="checkbox" name="services" value="paid-ads"> Paid Ads</label>
-            <label><input type="checkbox" name="services" value="social-content"> Social &amp; Content</label>
-            <label><input type="checkbox" name="services" value="strategy-reporting"> Strategy &amp; Reporting</label>
-          </div>
+          <fieldset class="mkt-options">
+            <legend>What do you need? <span>Pick any that apply</span></legend>
+            <div class="mkt-chips">
+              <label class="chip"><input type="checkbox" name="services" value="seo"><span>SEO &amp; Local Visibility</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="paid-ads"><span>Paid Ads</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="social-content"><span>Social &amp; Content</span></label>
+              <label class="chip"><input type="checkbox" name="services" value="strategy-reporting"><span>Strategy &amp; Reporting</span></label>
+            </div>
+          </fieldset>
           <textarea name="message" placeholder="Tell us about your business and marketing goals" rows="4"></textarea>
           <button type="submit" class="btn-primary">Send Request</button>
           <p class="mkt-thanks" id="mktThanks" role="status" hidden>Thanks! We'll be in touch soon.</p>
@@ -136,6 +139,15 @@
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
+
+    /* Highlight "Marketing" in the nav while that section is on screen */
+    const mktLink = document.querySelector('nav a[href="#marketing"]');
+    if (mktLink && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => {
+        if (en.isIntersecting) mktLink.setAttribute('aria-current', 'page');
+        else mktLink.removeAttribute('aria-current');
+      }, { rootMargin: '-35% 0px -45% 0px' }).observe(document.getElementById('marketing'));
+    }
   </script>
   <script>
     (function () {
