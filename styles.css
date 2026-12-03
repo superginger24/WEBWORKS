@@ -168,7 +168,20 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: rgba(255, 255
 /* ---------- Hero ---------- */
 .hero { position: relative; z-index: 2; text-align: center; padding: clamp(56px, 11vh, 120px) 0 clamp(72px, 12vh, 130px); }
 .hero h1 { margin: 36px auto 28px; max-width: 980px; }
-.hero .lead { margin-bottom: 44px; }
+.hero .lead { margin-bottom: 32px; }
+.hero-services { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
+.hero-services a {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.hero-services a:hover { background: rgba(142, 197, 255, 0.18); border-color: var(--accent); color: var(--accent); }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
 .page-hero { position: relative; z-index: 2; text-align: center; padding: clamp(40px, 8vh, 90px) 0 clamp(60px, 10vh, 110px); }
 .page-hero h1 { font-size: clamp(2.25rem, 5.4vw, 4rem); margin: 32px auto 22px; max-width: 900px; }
