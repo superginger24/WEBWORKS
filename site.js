@@ -5,8 +5,15 @@
     const open = () => { menu.showModal(); openBtn.setAttribute('aria-expanded', 'true'); };
     const close = () => menu.close();
     openBtn.addEventListener('click', open);
-    menu.querySelector('.menu-close').addEventListener('click', close);
     menu.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+    // Clicking the dimmed area outside the popover closes it
+    menu.addEventListener('click', e => {
+      if (e.target === menu) {
+        const r = menu.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) close();
+      }
+    });
     menu.addEventListener('close', () => { openBtn.setAttribute('aria-expanded', 'false'); openBtn.focus(); });
     // Same-page links (e.g. #marketing) must close the menu so the page can scroll
     menu.addEventListener('click', e => { if (e.target.closest('a')) close(); });
