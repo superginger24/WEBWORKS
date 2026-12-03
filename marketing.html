@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marketing Questionnaire | WebWorks</title>
-<meta name="description" content="Tell us about your business and marketing goals and we'll come back with a tailored marketing plan.">
+<meta name="description" content="Tell us a little about your business and we'll come back with a tailored marketing plan.">
 <link rel="stylesheet" href="styles.css">
 <script defer src="site.js"></script>
 <script defer src="lead-form.js"></script>
@@ -26,8 +26,8 @@
     <section class="page-hero">
       <div class="container">
         <span class="eyebrow">Marketing</span>
-        <h1>Tell us about your <em>marketing needs</em></h1>
-        <p class="lead">A few quick questions help us understand your business and goals. We'll come back with a tailored marketing plan. No pressure, no obligation.</p>
+        <h1>Get a <em>marketing plan</em></h1>
+        <p class="lead">Tap a few options and tell us how to reach you. It takes about a minute, and we'll come back with a plan tailored to your business.</p>
       </div>
     </section>
   </div>
@@ -36,43 +36,11 @@
     <section class="section">
       <div class="container">
         <div class="q-card" id="questionnaire">
-          <form class="contact-form" id="lead-form" data-success="Thanks! We received your questionnaire and will be in touch soon." data-done-panel>
+          <form class="contact-form" id="lead-form" data-done-panel>
             <input type="hidden" name="inquiry_type" value="marketing">
 
             <fieldset class="q-block">
-              <legend><span class="n">01</span>About you</legend>
-              <div class="q-row">
-                <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" maxlength="200" required></label>
-                <label class="field"><span>Business name</span><input type="text" name="business" autocomplete="organization" maxlength="200" required></label>
-              </div>
-              <div class="q-row">
-                <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-                <label class="field"><span>Phone <i>(optional)</i></span><input type="tel" name="phone" autocomplete="tel" maxlength="50"></label>
-              </div>
-              <label class="field"><span>Website <i>(if you have one)</i></span><input type="text" name="website" inputmode="url" autocomplete="url" maxlength="2048" placeholder="example.com"></label>
-            </fieldset>
-
-            <fieldset class="q-block">
-              <legend><span class="n">02</span>Your business</legend>
-              <label class="field"><span>Industry</span>
-                <select name="industry" required>
-                  <option value="" selected disabled>Select your industry</option>
-                  <option>Restaurant, food &amp; catering</option>
-                  <option>Home services &amp; contractors</option>
-                  <option>Retail &amp; e-commerce</option>
-                  <option>Health, beauty &amp; wellness</option>
-                  <option>Professional services</option>
-                  <option>Real estate</option>
-                  <option>Wine, beverage &amp; hospitality</option>
-                  <option>Technology &amp; software</option>
-                  <option>Nonprofit &amp; education</option>
-                  <option>Other</option>
-                </select>
-              </label>
-            </fieldset>
-
-            <fieldset class="q-block">
-              <legend><span class="n">03</span>What do you need?</legend>
+              <legend>What do you need help with?</legend>
               <p class="hint">Pick any that apply.</p>
               <div class="chips">
                 <label class="chip"><input type="checkbox" name="services" value="SEO &amp; Local Visibility" data-key="seo"><span>SEO &amp; Local Visibility</span></label>
@@ -84,47 +52,63 @@
             </fieldset>
 
             <fieldset class="q-block">
-              <legend><span class="n">04</span>Budget &amp; timing</legend>
-              <div class="q-row">
-                <label class="field"><span>Monthly ad budget</span>
-                  <select name="ad_budget" required>
-                    <option value="" selected disabled>Select a range</option>
-                    <option>Not sure yet</option>
-                    <option>Under $500</option>
-                    <option>$500 &ndash; $1,000</option>
-                    <option>$1,000 &ndash; $2,500</option>
-                    <option>$2,500 &ndash; $5,000</option>
-                    <option>$5,000 &ndash; $10,000</option>
-                    <option>$10,000+</option>
-                  </select>
-                </label>
-                <label class="field"><span>When do you want to start?</span>
-                  <select name="timeline" required>
-                    <option value="" selected disabled>Select a timeframe</option>
-                    <option>As soon as possible</option>
-                    <option>Within a month</option>
-                    <option>In 1&ndash;3 months</option>
-                    <option>Just exploring</option>
-                  </select>
-                </label>
+              <legend>What's your monthly ad budget?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="ad_budget" value="Not sure yet"><span>Not sure yet</span></label>
+                <label class="chip"><input type="radio" name="ad_budget" value="Under $500"><span>Under $500</span></label>
+                <label class="chip"><input type="radio" name="ad_budget" value="$500 &ndash; $1,000"><span>$500 &ndash; $1,000</span></label>
+                <label class="chip"><input type="radio" name="ad_budget" value="$1,000 &ndash; $2,500"><span>$1,000 &ndash; $2,500</span></label>
+                <label class="chip"><input type="radio" name="ad_budget" value="$2,500 &ndash; $5,000"><span>$2,500 &ndash; $5,000</span></label>
+                <label class="chip"><input type="radio" name="ad_budget" value="$5,000+"><span>$5,000+</span></label>
               </div>
             </fieldset>
 
             <fieldset class="q-block">
-              <legend><span class="n">05</span>Your goals</legend>
-              <label class="field"><span>What would you like marketing to do for your business? <i>(optional)</i></span><textarea name="message" rows="5" maxlength="5000" placeholder="More calls, more online orders, more foot traffic, a stronger brand..."></textarea></label>
+              <legend>About your business</legend>
+              <div class="q-row">
+                <label class="field"><span>Industry</span>
+                  <select name="industry">
+                    <option value="" selected>Select one</option>
+                    <option>Restaurant, food &amp; catering</option>
+                    <option>Home services &amp; contractors</option>
+                    <option>Retail &amp; e-commerce</option>
+                    <option>Health, beauty &amp; wellness</option>
+                    <option>Professional services</option>
+                    <option>Real estate</option>
+                    <option>Wine, beverage &amp; hospitality</option>
+                    <option>Technology &amp; software</option>
+                    <option>Nonprofit &amp; education</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label class="field"><span>Website</span><input type="text" name="website" inputmode="url" autocomplete="url" maxlength="2048" placeholder="example.com"></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-block">
+              <legend>How can we reach you?</legend>
+              <div class="q-row">
+                <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" maxlength="200" required></label>
+                <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+              </div>
+              <div class="q-row">
+                <label class="field"><span>Phone</span><input type="tel" name="phone" autocomplete="tel" maxlength="50"></label>
+                <label class="field"><span>Business name</span><input type="text" name="business" autocomplete="organization" maxlength="200"></label>
+              </div>
+              <label class="field"><span>Anything else we should know?</span><textarea name="message" rows="3" maxlength="5000"></textarea></label>
             </fieldset>
 
             <input type="text" name="nickname" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="q-submit">
-              <button type="submit" class="btn-primary">Send My Questionnaire <span aria-hidden="true">&rarr;</span></button>
+              <button type="submit" class="btn-primary">Get My Marketing Plan <span aria-hidden="true">&rarr;</span></button>
+              <p class="hint">Only your name and email are required.</p>
               <p id="lead-status" class="lead-status" role="status" aria-live="polite"></p>
             </div>
           </form>
 
           <div class="q-thanks" role="status">
             <h2>Thank you!</h2>
-            <p>We received your questionnaire and will be in touch soon with next steps.</p>
+            <p>We received your request and will be in touch soon with next steps.</p>
             <a href="index.html" class="btn-primary">Back to home</a>
           </div>
         </div>
