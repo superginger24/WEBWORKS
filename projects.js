@@ -51,19 +51,19 @@ window.PROJECTS = [
   {
     name: "Silverleaf Estate Winery",
     image: "images/work/concept-winery.jpg",
-    description: "Concept: a rich, atmospheric estate site that sells the tasting-room experience and fills reservations.",
+    description: "A rich, atmospheric estate site that sells the tasting-room experience and fills reservations.",
     tags: ["Concept", "Winery", "Tasting reservations"]
   },
   {
     name: "Pacific Crest Wine Exports",
     image: "images/work/concept-export.jpg",
-    description: "Concept: a credible B2B site that connects West Coast wineries with overseas importers and captures export quote requests.",
+    description: "A credible B2B site that connects West Coast wineries with overseas importers and captures export quote requests.",
     tags: ["Concept", "Wine export", "B2B lead generation"]
   },
   {
     name: "Fernhill Wine Club",
     image: "images/work/concept-club.jpg",
-    description: "Concept: a clean direct-to-consumer storefront built to turn tasting-room visitors into recurring club members.",
+    description: "A clean direct-to-consumer storefront built to turn tasting-room visitors into recurring club members.",
     tags: ["Concept", "Direct-to-consumer", "Wine club"]
   }
 
