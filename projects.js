@@ -65,6 +65,18 @@ window.PROJECTS = [
     image: "images/work/concept-club.jpg",
     description: "A clean direct-to-consumer storefront built to turn tasting-room visitors into recurring club members.",
     tags: ["Concept", "Direct-to-consumer", "Wine club"]
+  },
+  {
+    name: "Saltline Clothing Co.",
+    image: "images/work/concept-clothing.jpg",
+    description: "An editorial storefront for an independent clothing label, built to make every new drop easy to shop.",
+    tags: ["Concept", "Clothing brand", "Online store"]
+  },
+  {
+    name: "Ridgeline Private Tours",
+    image: "images/work/concept-tours.jpg",
+    description: "A booking-first site for a private tour and chauffeur company, built to turn trip ideas into quote requests.",
+    tags: ["Concept", "Luxury tours", "Quote requests"]
   }
 
 ];
