@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saltline Clothing Co. | Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Archivo:wght@800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bone:#f3ede3;--ink:#1c1a17;--clay:#b5553a;--olive:#5b6145;--sand:#e2d5bf;--navy:#2c3a4a;--mute:#6d665c}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bone);color:var(--ink);min-height:900px;overflow:hidden;position:relative}
+  .bar{background:var(--ink);color:var(--bone);height:40px;display:flex;align-items:center;justify-content:center;gap:34px;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase}
+  .bar i{width:4px;height:4px;border-radius:50%;background:var(--clay)}
+  .wrap{max-width:1300px;margin:0 auto;padding:0 48px}
+  header{display:flex;align-items:center;justify-content:space-between;height:88px}
+  .logo{font-family:Syne,sans-serif;font-weight:800;font-size:30px;letter-spacing:5px;text-transform:uppercase}
+  nav{display:flex;gap:38px;font-weight:600;font-size:15px}
+  .tools{display:flex;align-items:center;gap:22px;font-weight:600;font-size:15px}
+  .cart{background:var(--ink);color:var(--bone);padding:11px 20px;border-radius:999px}
+  .hero{display:grid;grid-template-columns:1fr 1.12fr;gap:56px;align-items:center;padding-top:34px}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--clay)}
+  .eyebrow:before{content:"";width:34px;height:2px;background:var(--clay)}
+  h1{font-family:Archivo,sans-serif;font-weight:800;font-size:98px;line-height:.94;letter-spacing:-3.5px;margin:24px 0 28px;white-space:nowrap}
+  h1 span{color:var(--clay)}
+  .lead{font-size:19px;line-height:1.65;color:var(--mute);max-width:470px}
+  .cta{display:flex;gap:14px;margin-top:34px}
+  .btn{display:inline-block;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:19px 34px}
+  .btn.p{background:var(--ink);color:var(--bone)}
+  .btn.g{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+  .facts{display:flex;gap:40px;margin-top:46px;padding-top:26px;border-top:2px solid rgba(28,26,23,.14)}
+  .facts b{display:block;font-family:Syne,sans-serif;font-weight:700;font-size:22px}
+  .facts span{font-size:13px;color:var(--mute);font-weight:500}
+  .shelf{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:20px;height:620px}
+  .item{position:relative;display:flex;flex-direction:column;overflow:hidden}
+  .item.big{grid-row:1 / span 2}
+  .art{flex:1;display:grid;place-items:center;position:relative}
+  .a1{background:var(--sand)}
+  .a2{background:#d9c2b4}
+  .a3{background:#cfd3c2}
+  .art svg{filter:drop-shadow(0 26px 28px rgba(28,26,23,.2))}
+  .big .art svg{width:76%}
+  .item:not(.big) .art svg{height:76%}
+  .tag{position:absolute;top:16px;left:16px;background:var(--ink);color:var(--bone);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 12px}
+  .tag.c{background:var(--clay)}
+  .meta{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 0;font-weight:600;font-size:16px}
+  .meta em{font-style:normal;color:var(--mute);font-weight:500}
+  .dots{display:flex;gap:6px;position:absolute;right:16px;bottom:16px}
+  .dots i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px var(--bone)}
+  .strip{position:absolute;left:0;right:0;bottom:0;height:52px;background:var(--clay);color:var(--bone);display:flex;align-items:center;justify-content:center;gap:40px;font-family:Syne,sans-serif;font-weight:700;font-size:15px;letter-spacing:4px;text-transform:uppercase;white-space:nowrap}
+  .strip i{width:6px;height:6px;border-radius:50%;background:var(--bone);opacity:.7}
+</style>
+</head>
+<body>
+  <div class="bar"><span>Free shipping over $95</span><i></i><span>Easy 30-day returns</span><i></i><span>Repairs for life</span></div>
+  <div class="wrap">
+    <header>
+      <div class="logo">Saltline</div>
+      <nav><span>New</span><span>Men</span><span>Women</span><span>Essentials</span><span>Journal</span></nav>
+      <div class="tools"><span>Search</span><span>Account</span><span class="cart">Bag (2)</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Fall collection · Drop 04</div>
+        <h1>Made to be<br><span>worn out.</span></h1>
+        <p class="lead">Heavyweight tees, overshirts and everyday layers, cut and sewn in small batches on the California coast. Built to fade well and last for years.</p>
+        <div class="cta"><a class="btn p" href="#">Shop the Drop</a><a class="btn g" href="#">See the Lookbook</a></div>
+        <div class="facts">
+          <div><b>Small batch</b><span>Never mass produced</span></div>
+          <div><b>Organic cotton</b><span>Milled and dyed nearby</span></div>
+          <div><b>4.9 / 5</b><span>From 2,100 reviews</span></div>
+        </div>
+      </div>
+
+      <div class="shelf">
+        <div class="item big">
+          <div class="art a1">
+            <span class="tag c">New this week</span>
+            <svg viewBox="0 0 220 240" fill="none">
+              <path d="M78 18L44 30 14 70l-4 80 28 6 8-60 4 126h120l4-126 8 60 28-6-4-80-30-40-34-12-32 28z" fill="#5b6145"/>
+              <path d="M78 18l32 28-14 14-26-26zM142 18l-32 28 14 14 26-26z" fill="#4a5038"/>
+              <path d="M110 46v176" stroke="#434831" stroke-width="2.5"/>
+              <path d="M62 96h34v38H62zM124 96h34v38h-34z" stroke="#434831" stroke-width="2.5"/>
+              <path d="M62 108h34M124 108h34" stroke="#434831" stroke-width="2.5"/>
+              <g fill="#e2d5bf"><circle cx="117" cy="72" r="3"/><circle cx="117" cy="104" r="3"/><circle cx="117" cy="136" r="3"/><circle cx="117" cy="168" r="3"/><circle cx="117" cy="200" r="3"/><circle cx="79" cy="102" r="2.4"/><circle cx="141" cy="102" r="2.4"/></g>
+            </svg>
+            <div class="dots"><i style="background:#5b6145"></i><i style="background:#2c3a4a"></i><i style="background:#b5553a"></i></div>
+          </div>
+          <div class="meta"><span>Field Overshirt</span><em>$148</em></div>
+        </div>
+
+        <div class="item">
+          <div class="art a2">
+            <span class="tag">Best seller</span>
+            <svg viewBox="0 0 200 190" fill="none">
+              <path d="M70 14L40 26 8 58l24 26 20-14v112h96V70l20 14 24-26-32-32-30-12q-30 26-60 0z" fill="#f3ede3"/>
+              <path d="M70 14q30 26 60 0" stroke="#cdbfa8" stroke-width="5" stroke-linecap="round"/>
+              <path d="M52 70v112M148 70v112" stroke="#e0d6c4" stroke-width="2"/>
+              <path d="M80 96h40M88 108h24" stroke="#b5553a" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="meta"><span>Heavyweight Tee</span><em>$48</em></div>
+        </div>
+
+        <div class="item">
+          <div class="art a3">
+            <svg viewBox="0 0 160 140" fill="none">
+              <path d="M20 98C20 42 50 14 80 14s60 28 60 84z" fill="#2c3a4a"/>
+              <path d="M44 96c2-38 14-62 36-78M80 18v78M116 96c-2-38-14-62-36-78" stroke="#243140" stroke-width="3"/>
+              <rect x="13" y="90" width="134" height="36" rx="9" fill="#35465a"/>
+              <path d="M34 94v28M54 94v28M74 94v28M94 94v28M114 94v28M134 94v28" stroke="#2c3a4a" stroke-width="3"/>
+              <rect x="66" y="100" width="28" height="16" fill="#f3ede3"/>
+              <path d="M72 108h16" stroke="#b5553a" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="meta"><span>Dock Beanie</span><em>$34</em></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="strip"><span>Cut &amp; sewn in California</span><i></i><span>Small batch</span><i></i><span>Built to last</span><i></i><span>Cut &amp; sewn in California</span><i></i><span>Small batch</span><i></i><span>Built to last</span></div>
+</body>
+</html>

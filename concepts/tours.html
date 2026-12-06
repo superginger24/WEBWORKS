@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridgeline Private Tours | Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--night:#0d1519;--deep:#121d22;--gold:#d8b97a;--ivory:#eef0ea;--mist:#a9b4b3;--line:rgba(216,185,122,.28)}
+  body{font-family:Manrope,system-ui,sans-serif;background:var(--night);color:var(--ivory);min-height:900px;overflow:hidden;position:relative}
+  .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 78% 30%,#23404a 0%,#132127 46%,#0b1215 100%)}
+  .wrap{max-width:1300px;margin:0 auto;padding:0 48px;position:relative}
+  header{display:flex;align-items:center;justify-content:space-between;height:104px}
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo svg{width:42px;height:42px}
+  .logo b{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:27px;letter-spacing:1px}
+  .logo small{display:block;font-size:10.5px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+  nav{display:flex;gap:36px;font-size:14px;font-weight:500;letter-spacing:1px;color:#cfd6d2}
+  .right{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
+  .right span{color:var(--mist)}
+  .btn{display:inline-block;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;padding:17px 30px;border-radius:2px}
+  .btn.p{background:var(--gold);color:#16130c}
+  .btn.g{box-shadow:inset 0 0 0 1px var(--gold);color:var(--gold)}
+  .hero{display:grid;grid-template-columns:1fr 1.08fr;gap:54px;align-items:center;padding-top:14px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+  .eyebrow:before{content:"";width:44px;height:1px;background:var(--gold)}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:88px;line-height:1.02;letter-spacing:-1.5px;margin:24px 0 26px}
+  h1 i{color:var(--gold)}
+  .lead{font-size:18.5px;line-height:1.75;color:#c3ccc9;max-width:500px}
+  .cta{display:flex;gap:14px;margin-top:36px}
+  .facts{display:flex;gap:42px;margin-top:50px;padding-top:26px;border-top:1px solid var(--line)}
+  .facts b{display:block;font-family:'Playfair Display',serif;font-weight:600;font-size:25px;color:var(--gold)}
+  .facts span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mist)}
+  .stage{position:relative;height:590px}
+  .scene{position:absolute;inset:0 0 50px 70px;border-radius:4px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+  .scene svg{width:100%;height:100%;display:block}
+  .quote{position:absolute;left:0;bottom:0;width:340px;background:var(--ivory);color:#16201f;padding:26px 28px 28px;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .quote h3{font-family:'Playfair Display',serif;font-weight:600;font-size:24px;margin-bottom:16px}
+  .f{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #d5d8d0;font-size:15px;font-weight:600}
+  .f small{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#7c8783;font-weight:700}
+  .quote .btn{display:block;text-align:center;margin-top:18px;background:#16201f;color:var(--ivory)}
+  .day{display:flex;align-items:center;gap:30px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+  .day small{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;white-space:nowrap}
+  .steps{flex:1;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+  .steps:before{content:"";position:absolute;left:6px;right:20%;top:7px;height:1px;background:var(--line)}
+  .steps div{position:relative;padding-top:24px;font-size:14px;color:#cfd6d2}
+  .steps div:before{content:"";position:absolute;left:0;top:2px;width:11px;height:11px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 2px var(--gold)}
+  .steps b{font-family:'Playfair Display',serif;font-weight:600;font-size:19px;color:var(--gold);margin-right:10px}
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#d8b97a" stroke-width="1.6"><circle cx="22" cy="22" r="20"/><path d="M6 28l9-10 6 6 5-7 12 13"/><path d="M4 31h36" opacity=".5"/></svg>
+        <div><b>Ridgeline</b><small>Private Tours &amp; Transport</small></div>
+      </div>
+      <nav><span>Tours</span><span>Fleet</span><span>Airport Transfers</span><span>Corporate</span><span>About</span></nav>
+      <div class="right"><span>(707) 555-0142</span><a class="btn g" href="#">Request a Quote</a></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Chauffeured wine country &amp; coast tours</div>
+        <h1>Wine country,<br><i>door to door.</i></h1>
+        <p class="lead">Private van, SUV and sedan service with a local driver-guide. We plan the route, book the tastings and get everyone home safely.</p>
+        <div class="cta"><a class="btn p" href="#">Plan My Day</a><a class="btn g" href="#">View the Fleet</a></div>
+        <div class="facts">
+          <div><b>2 – 14</b><span>Guests per vehicle</span></div>
+          <div><b>Napa · Sonoma</b><span>And the coast</span></div>
+          <div><b>Licensed</b><span>And fully insured</span></div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="scene">
+          <svg viewBox="0 0 560 540" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27434d"/><stop offset=".5" stop-color="#c98e62"/><stop offset="1" stop-color="#e9c48a"/></linearGradient>
+              <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f5a4d"/><stop offset="1" stop-color="#22382f"/></linearGradient>
+              <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4438"/><stop offset="1" stop-color="#14241d"/></linearGradient>
+            </defs>
+            <rect width="560" height="540" fill="url(#sky)"/>
+            <circle cx="372" cy="176" r="84" fill="#f6dfae" opacity=".16"/>
+            <circle cx="372" cy="176" r="44" fill="#f6dfae" opacity=".96"/>
+            <path d="M0 252q80-58 170-34t170-18 220 34v306H0z" fill="#5c6f63" opacity=".78"/>
+            <path d="M0 318q110-52 220-22t200-20 140 28v236H0z" fill="url(#h1)"/>
+            <g stroke="#56735f" stroke-width="2" opacity=".5"><path d="M24 322l40 110M70 306l48 124M120 298l52 130M172 296l54 130M226 300l52 128"/></g>
+            <path d="M0 404q140-50 290-14t270-28v178H0z" fill="url(#h2)"/>
+            <path d="M384 540C398 492 470 470 500 436 524 408 500 372 462 346L466 342C512 364 548 404 532 444 516 484 500 506 530 540Z" fill="#0f1b1a"/>
+            <path d="M458 540C462 500 508 474 516 440 522 410 496 372 464 344" stroke="#d8b97a" stroke-width="2.5" stroke-dasharray="12 12" opacity=".9"/>
+            <g transform="translate(306 408)">
+              <ellipse cx="100" cy="92" rx="110" ry="9" fill="#000" opacity=".35"/>
+              <path d="M6 72V34q0-20 20-22h112q26 0 40 20l14 20q10 4 10 16v10q0 6-6 6H12q-6 0-6-6z" fill="#11181b"/>
+              <path d="M6 72V34q0-20 20-22h112q26 0 40 20l14 20q10 4 10 16v10q0 6-6 6H12q-6 0-6-6z" stroke="#d8b97a" stroke-width="1.6" opacity=".75"/>
+              <path d="M22 24h30v26H18V30q0-6 4-6zM60 24h34v26H60zM102 24h34q14 0 22 10l10 16h-66z" fill="#7fa3ad" opacity=".85"/>
+              <path d="M8 62h192" stroke="#d8b97a" stroke-width="2" opacity=".8"/>
+              <g fill="#0b0f11" stroke="#d8b97a" stroke-width="1.6"><circle cx="48" cy="80" r="15"/><circle cx="158" cy="80" r="15"/></g>
+              <g fill="#d8b97a"><circle cx="48" cy="80" r="5"/><circle cx="158" cy="80" r="5"/></g>
+              <path d="M194 58h6v6h-6z" fill="#f6dfae"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="quote">
+          <h3>Request a quote</h3>
+          <div class="f"><small>Pickup</small><span>San Francisco hotel</span></div>
+          <div class="f"><small>Date</small><span>Sat, Oct 18</span></div>
+          <div class="f"><small>Guests</small><span>6 guests</span></div>
+          <div class="f"><small>Vehicle</small><span>Executive van</span></div>
+          <a class="btn" href="#">Check Availability</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="day">
+      <small>A sample day</small>
+      <div class="steps">
+        <div><b>10:00</b>Hotel pickup</div>
+        <div><b>11:15</b>Estate tasting</div>
+        <div><b>1:00</b>Vineyard lunch</div>
+        <div><b>3:00</b>Cave tour</div>
+        <div><b>5:30</b>Back home</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
