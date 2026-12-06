@@ -51,3 +51,57 @@ Submit a test lead using an address you can check. If nothing arrives, look at `
 - The URL and publishable key in `lead-form.js` are public by design. Never put a secret or service-role key in the site.
 - Column limits and an email check in the table reject oversized or malformed submissions, and a hidden honeypot field filters simple bots. Add CAPTCHA if spam becomes a problem.
 - Leads contain personal information; limit who has access to the Supabase project.
+
+# Outreach bot (cold email)
+
+The [`outreach`](./functions/outreach) Edge Function emails businesses that the lead audit (`npm run leads`) flagged as needing a new website. It runs every 5 minutes and:
+
+1. Drafts first emails for new businesses (best audit score first) from the templates, filling in each business's name, website, and audit findings.
+2. In **review mode** (the default), waits for you to approve each draft in the dashboard. In **auto mode**, drafts are approved automatically.
+3. Sends **one** approved email per run from your Gmail account, only during sending hours, under the daily limit, and spaced out (12 minutes by default).
+4. Drafts follow-ups in the same email thread after the configured number of days (4 and 7 by default), then marks the business "No reply".
+5. Stops a business's sequence the moment you mark it Replied, Interested, Not interested, Bounced, or Unsubscribed, or when they click the unsubscribe link. Unsubscribed and bounced addresses are never emailed again, even if they're re-imported.
+6. Turns itself off if a send fails (for example, a bad Gmail password) or when the optional lead goal is reached. The reason shows at the top of the dashboard.
+
+Every email automatically ends with your mailing address and an unsubscribe link, which US law (CAN-SPAM) requires for commercial email. The bot won't send until both your name and mailing address are set.
+
+## Dashboard
+
+`hq-7x4.html` is not linked anywhere on the site and is marked `noindex`. It holds no data itself; every request is checked against `ADMIN_PASSWORD` by the Edge Function, and 10 wrong passwords in 15 minutes locks sign-in for everyone for 15 minutes. Tabs:
+
+- **Overview**: sent today vs. the daily limit, sends per day, reply rate, leads, pipeline by status, and reply rate per template.
+- **Review queue**: edit, approve, or skip each drafted email.
+- **Businesses**: import `leads/napa-leads.json` or a CSV, search and filter, add missing email addresses, and mark replies.
+- **Templates**: edit the emails (placeholders like `{{business}}`, `{{issues}}`), preview them with a real business, and add variants per step to A/B test.
+- **Settings**: name, mailing address, mode, daily limit, follow-up timing, sending hours, and lead goal.
+
+## Setup
+
+1. **Gmail App Password.** In the Google account you'll send from, turn on 2-Step Verification, then create an App Password (Google Account → Security → App passwords). Your normal Gmail password won't work.
+2. **Database.** Run [`migrations/20261206120000_outreach.sql`](./migrations/20261206120000_outreach.sql) in the SQL Editor.
+3. **Deploy the function** (pick a long, unique dashboard password and a random tick secret):
+
+   ```bash
+   npx supabase secrets set \
+     ADMIN_PASSWORD=<dashboard password> \
+     TICK_SECRET=<long random string> \
+     SMTP_USER=<your Gmail address> SMTP_PASSWORD=<16-character App Password>
+   npx supabase functions deploy outreach --no-verify-jwt
+   ```
+
+   Optionally set `ALLOWED_ORIGIN=https://your-site-domain` so only your site can call the dashboard API.
+4. **Schedule it.** Store the same tick secret in Vault, then run [`migrations/20261206120100_outreach_cron.sql`](./migrations/20261206120100_outreach_cron.sql):
+
+   ```sql
+   select vault.create_secret('<TICK_SECRET value>', 'outreach_tick_secret');
+   ```
+
+5. Open `/hq-7x4.html` on the deployed site, sign in, fill in **Settings**, import businesses on the **Businesses** tab, and click **Run now** to create the first drafts. Approve some, then **Turn bot on**.
+
+## Deliverability
+
+- Gmail isn't designed for cold email. Keep the daily limit low (around 20-40), and expect Google to suspend sending if many people mark the emails as spam. If you scale up, switch to a separate domain or subdomain with a dedicated sending service so problems can't affect your main inbox.
+- Short, personal, plain-text emails that reference a real problem on the business's site get more replies and fewer spam reports than sales copy. Use the template stats to see what works.
+- Check your Gmail for replies and bounce notices and mark them in the dashboard, so the bot stops following up.
+
+Run the bot's tests with `npm run test:outreach`.

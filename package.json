@@ -4,7 +4,9 @@
   "description": "WebWorks marketing site",
   "scripts": {
     "dev": "live-server --port=3000 --open=. --watch=index.html,styles.css,projects.js,images",
-    "shot": "node scripts/shot.js"
+    "shot": "node scripts/shot.js",
+    "scores": "node scripts/scores.js",
+    "test:outreach": "npx --yes deno test --no-lock supabase/functions/outreach"
   },
   "devDependencies": {
     "live-server": "^1.2.2"

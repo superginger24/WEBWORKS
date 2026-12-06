@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>HQ</title>
+<style>
+  :root { --bg: #0a0f1c; --panel: #111a2e; --panel-2: #16213a; --line: rgba(255,255,255,.1); --text: #eef2fb; --muted: #94a3c4; --accent: #8ec5ff; --good: #6ee7a8; --warn: #fbbf6b; --bad: #f8a1a1; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 15px/1.5 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 1.25rem; } h2 { font-size: 1.1rem; margin-bottom: 12px; } h3 { font-size: 1rem; }
+  .muted { color: var(--muted); } .small { font-size: .85rem; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .spread { justify-content: space-between; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .stack > * + * { margin-top: 14px; }
+  .btn { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #07122b; border-color: var(--accent); font-weight: 600; }
+  .btn.danger { color: var(--bad); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  input[type=text], input[type=password], input[type=number], input[type=email], select, textarea { width: 100%; background: #0c1426; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  textarea { min-height: 160px; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88rem; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  label.f { display: grid; gap: 4px; } label.f > span { font-size: .85rem; color: var(--muted); }
+  .grid { display: grid; gap: 12px; } .g2 { grid-template-columns: 1fr 1fr; } .g4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 800px) { .g2, .g4 { grid-template-columns: 1fr 1fr; } }
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .8rem; background: var(--panel-2); border: 1px solid var(--line); }
+  .pill.on { color: var(--good); border-color: rgba(110,231,168,.4); } .pill.off { color: var(--muted); }
+  .pill.warn { color: var(--warn); } .pill.bad { color: var(--bad); }
+  nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 18px; overflow-x: auto; }
+  nav.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; cursor: pointer; color: var(--muted); white-space: nowrap; }
+  nav.tabs button.on { color: var(--text); border-color: var(--accent); }
+  .alert { padding: 12px 14px; border-radius: 8px; margin-bottom: 14px; border: 1px solid; }
+  .alert.bad { border-color: rgba(248,161,161,.4); background: rgba(248,161,161,.08); }
+  .alert.warn { border-color: rgba(251,191,107,.4); background: rgba(251,191,107,.08); }
+  .stat b { display: block; font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; }
+  .stat span { color: var(--muted); font-size: .85rem; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
+  .bars div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; font-size: .7rem; color: var(--muted); }
+  .bars i { display: block; width: 100%; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: .8rem; }
+  tr.click { cursor: pointer; } tr.click:hover td { background: rgba(255,255,255,.02); }
+  .issues { margin: 6px 0 0 18px; color: var(--muted); font-size: .88rem; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; z-index: 10; }
+  .login { max-width: 360px; margin: 18vh auto; }
+  code { background: #0c1426; padding: 1px 5px; border-radius: 4px; font-size: .85em; }
+  .preview { white-space: pre-wrap; background: #0c1426; border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: .88rem; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* Outreach bot dashboard. Not linked anywhere on the site; every request is checked against
+   ADMIN_PASSWORD by the outreach Edge Function, so this page holds no data or secrets itself. */
+const API = 'https://spoyhxwrpvxpkptzavjv.supabase.co/functions/v1/outreach/admin';
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STATUS = {
+  new: 'Not contacted', queued: 'Email drafted', contacted: 'In sequence', replied: 'Replied', interested: 'Interested (lead)',
+  not_interested: 'Not interested', no_reply: 'No reply', bounced: 'Bounced', unsubscribed: 'Unsubscribed', skipped: 'Skipped', no_email: 'No email address'
+};
+const MARK = ['interested', 'replied', 'not_interested', 'bounced', 'unsubscribed', 'skipped', 'new'];
+const PLACEHOLDERS = ['business', 'website', 'website_url', 'issues', 'top_issue', 'type', 'city', 'sender_name', 'site_url'];
+const state = { tab: 'overview', data: null, filter: { status: '', q: '', offset: 0 } };
+
+let password = sessionStorage.getItem('hq-pass') || '';
+
+async function api(action, extra = {}) {
+  const res = await fetch(API, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-admin-password': password },
+    body: JSON.stringify({ action, ...extra })
+  });
+  const body = await res.json().catch(() => ({ error: 'Unexpected response (' + res.status + ')' }));
+  if (res.status === 401) { logout(); throw new Error('Wrong password'); }
+  if (!res.ok) throw new Error(body.error || 'Request failed');
+  return body;
+}
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+async function guard(btn, fn) {
+  if (btn) btn.disabled = true;
+  try { await fn(); } catch (e) { toast(e.message); } finally { if (btn) btn.disabled = false; }
+}
+
+function logout() { password = ''; sessionStorage.removeItem('hq-pass'); showLogin(); }
+
+function showLogin(error) {
+  app.innerHTML = `<form class="panel login stack" id="loginForm">
+    <h1>Sign in</h1>
+    <label class="f"><span>Password</span><input type="password" name="p" autocomplete="current-password" required autofocus></label>
+    <p class="small" style="color:var(--bad)">${esc(error || '')}</p>
+    <button class="btn primary" type="submit">Sign in</button>
+  </form>`;
+  document.getElementById('loginForm').onsubmit = async e => {
+    e.preventDefault();
+    password = e.target.p.value;
+    try {
+      await api('login');
+      sessionStorage.setItem('hq-pass', password);
+      load();
+    } catch (err) { showLogin(err.message); }
+  };
+}
+
+async function load() {
+  try {
+    state.data = await api('overview');
+    render();
+  } catch (e) {
+    if (password) app.innerHTML = '<p class="alert bad">' + esc(e.message) + '</p>';
+  }
+}
+
+function render() {
+  const { settings: s, gmailConnected } = state.data;
+  const warnings = [];
+  if (s.last_error) warnings.push(['bad', s.last_error, '<button class="btn" data-act="clear-error">Dismiss</button>']);
+  if (!gmailConnected) warnings.push(['warn', 'Gmail is not connected yet. Set SMTP_USER and SMTP_PASSWORD (a Google App Password) in Supabase secrets.']);
+  if (!s.sender_name || !s.physical_address) warnings.push(['warn', 'Add your name and mailing address in Settings. Both are required before any email can go out.']);
+
+  app.innerHTML = `
+    <header class="top">
+      <div class="row"><h1>Outreach</h1>
+        <span class="pill ${s.active ? 'on' : 'off'}">${s.active ? '&#9679; Bot on' : '&#9675; Bot off'}</span>
+        <span class="pill">${s.mode === 'review' ? 'Review mode' : 'Auto-send'}</span>
+        ${s.active && !state.data.inWindow ? '<span class="pill warn">Outside sending hours</span>' : ''}
+      </div>
+      <div class="row">
+        <button class="btn ${s.active ? '' : 'primary'}" data-act="toggle">${s.active ? 'Turn bot off' : 'Turn bot on'}</button>
+        <button class="btn" data-act="run">Run now</button>
+        <button class="btn" data-act="logout">Sign out</button>
+      </div>
+    </header>
+    ${warnings.map(([k, m, extra]) => `<div class="alert ${k} row spread"><span>${esc(m)}</span>${extra || ''}</div>`).join('')}
+    <nav class="tabs">${[['overview', 'Overview'], ['queue', 'Review queue'], ['prospects', 'Businesses'], ['templates', 'Templates'], ['settings', 'Settings']]
+      .map(([k, l]) => `<button data-tab="${k}" class="${state.tab === k ? 'on' : ''}">${l}</button>`).join('')}</nav>
+    <main id="tab"></main>`;
+
+  app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; render(); });
+  app.querySelector('[data-act=toggle]').onclick = e => guard(e.target, async () => {
+    await api('update_settings', { settings: { active: !s.active } });
+    toast(s.active ? 'Bot turned off' : 'Bot turned on');
+    await load();
+  });
+  app.querySelector('[data-act=run]').onclick = e => guard(e.target, async () => {
+    const { result: r } = await api('run_now');
+    toast(`Drafted ${r.drafted}, follow-ups ${r.followups}, sent ${r.sent}` + (r.notes.length ? ' · ' + r.notes.join(', ') : ''));
+    await load();
+  });
+  app.querySelector('[data-act=logout]').onclick = logout;
+  const clear = app.querySelector('[data-act=clear-error]');
+  if (clear) clear.onclick = e => guard(e.target, async () => { await api('update_settings', { settings: { clear_error: true } }); await load(); });
+
+  ({ overview, queue, prospects, templates, settings })[state.tab]();
+}
+
+/* ---------------- Overview ---------------- */
+function overview() {
+  const { stats: st, settings: s } = state.data;
+  const by = st.by_status || {};
+  const replied = (by.replied || 0) + (by.interested || 0) + (by.not_interested || 0);
+  const rate = st.contacted ? Math.round(replied / st.contacted * 1000) / 10 : 0;
+  const max = Math.max(1, ...st.by_day.map(d => d.sent));
+  const leads = by.interested || 0;
+  document.getElementById('tab').innerHTML = `
+    <div class="grid g4">
+      <div class="panel stat"><b>${st.sent_today} / ${s.daily_cap}</b><span>Sent today</span></div>
+      <div class="panel stat"><b>${st.sent_7d}</b><span>Sent in the last 7 days</span></div>
+      <div class="panel stat"><b>${leads}${s.lead_goal ? ' / ' + s.lead_goal : ''}</b><span>Leads (interested)${s.lead_goal ? ' · goal' : ''}</span></div>
+      <div class="panel stat"><b>${rate}%</b><span>Reply rate (${replied} of ${st.contacted} contacted)</span></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="panel"><h2>Emails sent, last 14 days</h2>
+        <div class="bars">${st.by_day.map(d => `<div title="${esc(d.day)}: ${d.sent}"><span>${d.sent || ''}</span><i style="height:${d.sent / max * 100}%"></i><span>${esc(d.day.slice(8))}</span></div>`).join('')}</div>
+        <p class="small muted" style="margin-top:8px">${st.sent_total} sent all time</p>
+      </div>
+      <div class="panel"><h2>Pipeline</h2><table>${Object.keys(STATUS).filter(k => by[k]).map(k =>
+        `<tr><td>${STATUS[k]}</td><td style="text-align:right"><b>${by[k]}</b></td></tr>`).join('') || '<tr><td class="muted">No businesses yet. Import some on the Businesses tab.</td></tr>'}</table></div>
+    </div>
+    <div class="panel" style="margin-top:12px"><h2>Template performance</h2>
+      <p class="small muted" style="margin-bottom:8px">Each row counts businesses that got this email. "Replied" means they replied at any point after.</p>
+      <table><tr><th>Template</th><th>Step</th><th>Sent</th><th>Replied</th><th>Reply rate</th><th>Leads</th></tr>
+      ${st.templates.map(t => `<tr><td>${esc(t.name)}${t.active ? '' : ' <span class="muted">(off)</span>'}</td><td>${t.step === 1 ? 'First email' : 'Follow-up ' + (t.step - 1)}</td>
+        <td>${t.sent}</td><td>${t.replied}</td><td>${t.sent ? Math.round(t.replied / t.sent * 1000) / 10 + '%' : '-'}</td><td>${t.interested}</td></tr>`).join('')}</table>
+    </div>`;
+}
+
+/* ---------------- Review queue ---------------- */
+async function queue() {
+  const el = document.getElementById('tab');
+  el.innerHTML = '<p class="muted">Loading...</p>';
+  const { messages } = await api('queue').catch(e => (toast(e.message), { messages: [] }));
+  const drafts = messages.filter(m => m.status === 'draft').length;
+  el.innerHTML = `
+    <div class="row spread" style="margin-bottom:14px">
+      <p class="muted">${drafts} to review · ${messages.filter(m => m.status === 'approved').length} approved and waiting to send. Approved emails go out one at a time during sending hours.</p>
+      ${drafts ? '<button class="btn primary" id="approveAll">Approve all drafts</button>' : ''}
+    </div>
+    <div class="stack" id="msgs">${messages.length ? '' : '<div class="panel muted">Nothing to review. Click "Run now" to draft emails for new businesses.</div>'}</div>`;
+  const list = document.getElementById('msgs');
+  messages.forEach(m => {
+    const p = m.prospect || {};
+    const card = document.createElement('div');
+    card.className = 'panel stack';
+    card.innerHTML = `
+      <div class="row spread">
+        <div><h3>${esc(p.business)}</h3>
+          <p class="small muted">${esc(p.email)}${p.website ? ' · <a href="' + esc(/^https?:/i.test(p.website) ? p.website : 'http://' + p.website) + '" target="_blank" rel="noopener">' + esc(p.website) + '</a>' : ''}${p.phone ? ' · ' + esc(p.phone) : ''}</p></div>
+        <div class="row"><span class="pill">${m.step === 1 ? 'First email' : 'Follow-up ' + (m.step - 1)}</span>
+          <span class="pill ${m.status === 'approved' ? 'on' : m.status === 'failed' ? 'bad' : ''}">${m.status === 'draft' ? 'Draft' : m.status === 'approved' ? 'Approved' : 'Failed'}</span></div>
+      </div>
+      ${m.error ? '<p class="alert bad small">' + esc(m.error) + '</p>' : ''}
+      ${(p.issues || []).length ? '<details><summary class="small muted">Audit findings</summary><ul class="issues">' + p.issues.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></details>' : ''}
+      <label class="f"><span>Subject</span><input type="text" name="subject" value="${esc(m.subject)}"></label>
+      <label class="f"><span>Body (your mailing address and unsubscribe link are added automatically)</span><textarea name="body">${esc(m.body)}</textarea></label>
+      <div class="row">
+        ${m.status !== 'approved' ? '<button class="btn primary" data-s="approved">' + (m.status === 'failed' ? 'Retry' : 'Approve') + '</button>' : '<button class="btn" data-s="draft">Move back to drafts</button>'}
+        <button class="btn" data-s="">Save edits</button>
+        <button class="btn danger" data-s="skipped">Skip (stop emailing this business)</button>
+      </div>`;
+    card.querySelectorAll('button[data-s]').forEach(b => b.onclick = () => guard(b, async () => {
+      const payload = { id: m.id, subject: card.querySelector('[name=subject]').value, body: card.querySelector('[name=body]').value };
+      if (b.dataset.s) payload.status = b.dataset.s;
+      await api('update_message', payload);
+      toast(b.dataset.s === 'approved' ? 'Approved' : b.dataset.s === 'skipped' ? 'Skipped' : 'Saved');
+      if (b.dataset.s) queue();
+    }));
+    list.appendChild(card);
+  });
+  const all = document.getElementById('approveAll');
+  if (all) all.onclick = () => guard(all, async () => {
+    if (!confirm('Approve all ' + drafts + ' drafts without reading them?')) return;
+    const r = await api('approve_all');
+    toast('Approved ' + r.approved);
+    queue();
+  });
+}
+
+/* ---------------- Businesses ---------------- */
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(Boolean)).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
+}
+
+async function prospects() {
+  const el = document.getElementById('tab');
+  const f = state.filter;
+  el.innerHTML = `
+    <div class="panel stack" style="margin-bottom:12px">
+      <h2>Import businesses</h2>
+      <p class="small muted">Upload <code>leads/napa-leads.json</code> from <code>npm run leads</code>, or any CSV with columns like <code>name</code>/<code>business</code>, <code>email</code>, <code>website</code>, <code>issues</code>. Duplicates and do-not-contact addresses are skipped automatically. Businesses without an email are kept as a call list.</p>
+      <div class="row"><input type="file" id="file" accept=".json,.csv" style="max-width:320px">
+        <label class="row small">Only audit score of at least <input type="number" id="minScore" value="4" style="width:70px"></label>
+        <button class="btn primary" id="importBtn">Import</button></div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <select id="fStatus" style="max-width:220px"><option value="">All statuses</option>${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <input type="text" id="fQ" placeholder="Search name, email, website" value="${esc(f.q)}" style="max-width:320px">
+    </div>
+    <div class="panel" style="padding:0;overflow-x:auto"><table id="ptable"><tr><td class="muted">Loading...</td></tr></table></div>
+    <div class="row spread" style="margin-top:10px"><span class="small muted" id="pcount"></span><div class="row"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div></div>`;
+
+  document.getElementById('importBtn').onclick = e => guard(e.target, async () => {
+    const file = document.getElementById('file').files[0];
+    if (!file) throw new Error('Choose a file first');
+    const text = await file.text();
+    let rows = /\.json$/i.test(file.name) ? JSON.parse(text) : parseCsv(text);
+    if (!Array.isArray(rows)) throw new Error('Expected a list of businesses');
+    const min = Number(document.getElementById('minScore').value);
+    if (Number.isFinite(min)) rows = rows.filter(r => r.score === undefined || r.score === '' || Number(r.score) >= min);
+    const total = { added: 0, duplicates: 0, invalid: 0, withoutEmail: 0 };
+    for (let i = 0; i < rows.length; i += 500) {
+      const r = await api('import', { rows: rows.slice(i, i + 500) });
+      Object.keys(total).forEach(k => total[k] += r[k]);
+    }
+    toast(`Added ${total.added} (${total.withoutEmail} without email) · ${total.duplicates} duplicates · ${total.invalid} unreadable`);
+    load().then(() => { state.tab = 'prospects'; render(); });
+  });
+  document.getElementById('fStatus').onchange = e => { f.status = e.target.value; f.offset = 0; prospects(); };
+  let timer;
+  document.getElementById('fQ').oninput = e => { clearTimeout(timer); timer = setTimeout(() => { f.q = e.target.value; f.offset = 0; prospects(); }, 350); };
+
+  const { rows, total } = await api('prospects', { status: f.status, q: f.q, offset: f.offset, limit: 50 }).catch(e => (toast(e.message), { rows: [], total: 0 }));
+  document.getElementById('pcount').textContent = total ? `${f.offset + 1}-${f.offset + rows.length} of ${total}` : '';
+  document.getElementById('prev').disabled = f.offset === 0;
+  document.getElementById('next').disabled = f.offset + rows.length >= total;
+  document.getElementById('prev').onclick = () => { f.offset = Math.max(0, f.offset - 50); prospects(); };
+  document.getElementById('next').onclick = () => { f.offset += 50; prospects(); };
+
+  const table = document.getElementById('ptable');
+  table.innerHTML = '<tr><th>Business</th><th>Email</th><th>Phone</th><th>Score</th><th>Status</th><th>Last email</th></tr>' +
+    (rows.length ? '' : '<tr><td colspan="6" class="muted">No businesses match.</td></tr>');
+  rows.forEach(p => {
+    const tr = document.createElement('tr');
+    tr.className = 'click';
+    tr.innerHTML = `<td><b>${esc(p.business)}</b><div class="small muted">${esc(p.website || '')}</div></td><td>${esc(p.email || '-')}</td><td>${esc(p.phone || '')}</td>
+      <td>${p.score}</td><td>${STATUS[p.status] || p.status}${p.step ? ' <span class="muted small">(' + p.step + ' sent)</span>' : ''}</td>
+      <td class="small muted">${p.last_sent_at ? new Date(p.last_sent_at).toLocaleDateString() : ''}</td>`;
+    const detail = document.createElement('tr');
+    detail.hidden = true;
+    detail.innerHTML = `<td colspan="6"><div class="grid g2">
+      <div class="stack">
+        <label class="f"><span>Email</span><input type="email" name="email" value="${esc(p.email || '')}"></label>
+        <label class="f"><span>Audit findings (one per line, used in {{issues}})</span><textarea name="issues" style="min-height:90px">${esc((p.issues || []).join('\n'))}</textarea></label>
+      </div>
+      <div class="stack">
+        <label class="f"><span>Notes</span><textarea name="notes" style="min-height:90px;font-family:inherit">${esc(p.notes || '')}</textarea></label>
+        <label class="f"><span>Mark as</span><select name="status"><option value="">(no change)</option>${MARK.map(k => `<option value="${k}">${k === 'new' ? 'Start over (not contacted)' : STATUS[k]}</option>`).join('')}</select></label>
+        <div class="row"><button class="btn primary">Save</button>${p.address ? '<span class="small muted">' + esc(p.address) + '</span>' : ''}</div>
+      </div></div></td>`;
+    tr.onclick = () => { detail.hidden = !detail.hidden; };
+    detail.querySelector('button').onclick = e => guard(e.target, async () => {
+      const payload = {
+        id: p.id,
+        email: detail.querySelector('[name=email]').value,
+        notes: detail.querySelector('[name=notes]').value,
+        issues: detail.querySelector('[name=issues]').value.split('\n')
+      };
+      const status = detail.querySelector('[name=status]').value;
+      if (status) payload.status = status;
+      await api('update_prospect', payload);
+      toast('Saved');
+      prospects();
+    });
+    table.append(tr, detail);
+  });
+}
+
+/* ---------------- Templates ---------------- */
+function templates() {
+  const list = state.data.templates;
+  const steps = [...new Set(list.map(t => t.step))].sort((a, b) => a - b);
+  const followups = state.data.settings.followup_days;
+  if (!steps.includes(1)) steps.unshift(1);
+  const el = document.getElementById('tab');
+  el.innerHTML = `
+    <div class="panel small muted" style="margin-bottom:12px">
+      Placeholders: ${PLACEHOLDERS.map(p => '<code>{{' + p + '}}</code>').join(' ')}<br>
+      Add more than one active template to a step to A/B test: each business gets one at random, and the Overview shows which gets more replies.
+      Follow-ups with an empty subject reply in the same thread. Your settings send ${followups.length} follow-up${followups.length === 1 ? '' : 's'} (after ${followups.join(', ')} days).
+    </div>
+    <div id="steps" class="stack"></div>
+    <button class="btn" id="addStep" style="margin-top:12px">Add another follow-up step</button>`;
+  const box = document.getElementById('steps');
+  steps.forEach(step => {
+    const sec = document.createElement('section');
+    sec.className = 'stack';
+    sec.innerHTML = `<div class="row spread"><h2>${step === 1 ? 'First email' : 'Follow-up ' + (step - 1)}</h2><button class="btn" data-add>Add variant</button></div>`;
+    list.filter(t => t.step === step).forEach(t => sec.appendChild(templateCard(t)));
+    sec.querySelector('[data-add]').onclick = () => sec.appendChild(templateCard({ step, name: 'New variant', subject: '', body: '', active: true }));
+    box.appendChild(sec);
+  });
+  document.getElementById('addStep').onclick = () => {
+    const step = Math.max(...steps) + 1;
+    const sec = document.createElement('section');
+    sec.className = 'stack';
+    sec.innerHTML = `<h2>Follow-up ${step - 1}</h2><p class="small muted">Also add a day count for it in Settings → Follow-up days.</p>`;
+    sec.appendChild(templateCard({ step, name: 'Follow-up ' + (step - 1), subject: '', body: '', active: true }));
+    box.appendChild(sec);
+  };
+}
+
+function templateCard(t) {
+  const card = document.createElement('div');
+  card.className = 'panel stack';
+  card.innerHTML = `
+    <div class="grid g2"><label class="f"><span>Name</span><input type="text" name="name" value="${esc(t.name)}"></label>
+      <label class="f"><span>Subject${t.step > 1 ? ' (leave empty to reply in the same thread)' : ''}</span><input type="text" name="subject" value="${esc(t.subject || '')}"></label></div>
+    <label class="f"><span>Body</span><textarea name="body">${esc(t.body)}</textarea></label>
+    <div class="row spread"><label class="row small"><input type="checkbox" name="active" ${t.active ? 'checked' : ''}> Active</label>
+      <div class="row"><button class="btn" data-preview>Preview</button>${t.id ? '<button class="btn danger" data-del>Delete</button>' : ''}<button class="btn primary" data-save>Save</button></div></div>
+    <div class="preview" hidden></div>`;
+  const val = () => ({ id: t.id, step: t.step, name: card.querySelector('[name=name]').value, subject: card.querySelector('[name=subject]').value, body: card.querySelector('[name=body]').value, active: card.querySelector('[name=active]').checked });
+  card.querySelector('[data-save]').onclick = e => guard(e.target, async () => {
+    const r = await api('save_template', { template: val() });
+    t.id = r.template.id;
+    toast('Template saved');
+    await load();
+  });
+  card.querySelector('[data-preview]').onclick = e => guard(e.target, async () => {
+    const v = val();
+    const r = await api('preview', { subject: v.subject || '(Re: first email subject)', body: v.body });
+    const box = card.querySelector('.preview');
+    box.hidden = false;
+    box.textContent = 'Example for ' + r.business + '\n\nSubject: ' + r.subject + '\n\n' + r.body;
+  });
+  const del = card.querySelector('[data-del]');
+  if (del) del.onclick = () => guard(del, async () => {
+    if (!confirm('Delete this template? Its stats will be lost.')) return;
+    await api('delete_template', { id: t.id });
+    await load();
+  });
+  return card;
+}
+
+/* ---------------- Settings ---------------- */
+function settings() {
+  const s = state.data.settings;
+  const el = document.getElementById('tab');
+  el.innerHTML = `
+    <form class="panel stack" id="sf" style="max-width:760px">
+      <h2>Sender</h2>
+      <p class="small muted">Emails are sent from ${state.data.sender ? '<b>' + esc(state.data.sender) + '</b>' : 'the Gmail account set in Supabase secrets'}.</p>
+      <div class="grid g2">
+        <label class="f"><span>Your name (shown as the sender)</span><input type="text" name="sender_name" value="${esc(s.sender_name)}" required></label>
+        <label class="f"><span>Your website (for {{site_url}})</span><input type="text" name="site_url" value="${esc(s.site_url)}"></label>
+      </div>
+      <label class="f"><span>Mailing address (required by US anti-spam law; a PO box works)</span><input type="text" name="physical_address" value="${esc(s.physical_address)}"></label>
+
+      <h2 style="margin-top:10px">Sending</h2>
+      <div class="grid g2">
+        <label class="f"><span>Mode</span><select name="mode"><option value="review" ${s.mode === 'review' ? 'selected' : ''}>Review: we approve every email</option><option value="auto" ${s.mode === 'auto' ? 'selected' : ''}>Auto: send without review</option></select></label>
+        <label class="f"><span>Max emails per day (Gmail: keep this low, around 20-40)</span><input type="number" name="daily_cap" min="0" max="200" value="${s.daily_cap}"></label>
+        <label class="f"><span>Follow-up days (e.g. "4, 7" = follow up after 4 days, then 7 more)</span><input type="text" name="followup_days" value="${esc(s.followup_days.join(', '))}"></label>
+        <label class="f"><span>Minutes between emails</span><input type="number" name="min_gap_minutes" min="0" max="600" value="${s.min_gap_minutes}"></label>
+        <label class="f"><span>Send from (hour, 24h)</span><input type="number" name="send_start_hour" min="0" max="23" value="${s.send_start_hour}"></label>
+        <label class="f"><span>Send until (hour, 24h)</span><input type="number" name="send_end_hour" min="1" max="24" value="${s.send_end_hour}"></label>
+        <label class="f"><span>Time zone</span><input type="text" name="timezone" value="${esc(s.timezone)}"></label>
+        <label class="f"><span>Lead goal (bot turns off when reached; empty = keep going)</span><input type="number" name="lead_goal" min="1" value="${s.lead_goal ?? ''}"></label>
+      </div>
+      <label class="row small"><input type="checkbox" name="weekdays_only" ${s.weekdays_only ? 'checked' : ''}> Weekdays only</label>
+      <div><button class="btn primary" type="submit">Save settings</button></div>
+    </form>`;
+  document.getElementById('sf').onsubmit = e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const v = Object.fromEntries(fd.entries());
+    v.weekdays_only = fd.has('weekdays_only');
+    guard(e.submitter, async () => {
+      await api('update_settings', { settings: v });
+      toast('Settings saved');
+      await load();
+    });
+  };
+}
+
+if (password) load(); else showLogin();
+</script>
+</body>
+</html>
